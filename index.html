@@ -549,11 +549,57 @@
       appId: "1:567650016696:web:4e65ac1b746ad9f27ec34d"
     }));
 
-    onSnapshot(doc(db, 'now_playing', 'current'), (snap) => {
+    const artworkCache = new Map();
+    const BRAND_TERMS = ['r urbana', 'planet media', 'en directo', 'cuña', 'promo', 'jingle'];
+    let lastArtworkKey = '';
+
+    function isBrandOrGeneric(title, artist) {
+      const combined = `${decodeEntities(title)} ${decodeEntities(artist)}`.toLowerCase();
+      return BRAND_TERMS.some(term => combined.includes(term));
+    }
+
+    async function resolveArtwork(title, artist, artworkFromDb) {
+      if (artworkFromDb && !artworkFromDb.includes('logo.png')) return artworkFromDb;
+      if (isBrandOrGeneric(title, artist)) return FALLBACK_COVER;
+
+      const cleanTitle = decodeEntities(title || '').replace(/\(.*?\)|\[.*?\]/g, '').trim();
+      const cleanArtist = decodeEntities(artist || '').replace(/feat\.|ft\.|&/gi, ' ').trim();
+      if (!cleanTitle) return FALLBACK_COVER;
+
+      const cacheKey = `${cleanArtist.toLowerCase()}|${cleanTitle.toLowerCase()}`;
+      if (artworkCache.has(cacheKey)) return artworkCache.get(cacheKey);
+
+      try {
+        const q = encodeURIComponent(`${cleanArtist} ${cleanTitle}`.trim());
+        const res = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&entity=song&limit=1`);
+        const data = await res.json();
+        const art = data?.results?.[0]?.artworkUrl100;
+        const resolved = art ? art.replace('100x100bb', '600x600bb') : FALLBACK_COVER;
+        artworkCache.set(cacheKey, resolved);
+        return resolved;
+      } catch {
+        return FALLBACK_COVER;
+      }
+    }
+
+    onSnapshot(doc(db, 'now_playing', 'current'), async (snap) => {
       if (!snap.exists()) return;
       const d = snap.data();
-      nowPlaying = { title: d.title || 'R URBANA', artist: d.artist || 'En directo', cover: d.artwork || FALLBACK_COVER };
+      const title = d.title || 'R URBANA';
+      const artist = d.artist || 'En directo';
+      const key = `${title}|${artist}|${d.artwork || ''}`;
+
+      nowPlaying = { title, artist, cover: d.artwork || FALLBACK_COVER };
       renderLive();
+
+      if (key === lastArtworkKey) return;
+      lastArtworkKey = key;
+
+      const resolvedCover = await resolveArtwork(title, artist, d.artwork);
+      if (`${nowPlaying.title}|${nowPlaying.artist}` === `${title}|${artist}`) {
+        nowPlaying.cover = resolvedCover;
+        renderLive();
+      }
     });
 
     onSnapshot(query(collection(db, 'recientes'), orderBy('playedAt', 'desc'), limit(12)), (snap) => {
@@ -591,4 +637,4 @@
     });
   </script>
 </body>
-</html> 
+</html>

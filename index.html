@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#120a1c">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <title>R Urbana — El sonido de la calle | Planet Media Group</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -812,6 +813,14 @@
       });
       watchedReqUnsubs.set(reqId, unsub);
     };
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW:', err));
+      });
+    }
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#120a1c">
+  <meta name="theme-color" content="#140921">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,18 +16,19 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
           colors: {
-            rbg: '#120a1c',
-            rcard: '#1e122d',
-            rcard2: '#27173a',
+            rbg: '#140921',
+            rcard: '#241338',
+            rcard2: '#2d1745',
             rpink: '#ff2a85',
-            rpinkDark: '#e91e63',
+            rpinkDark: '#e01972',
+            rrose: '#f472b6',
             rgold: '#ffd600',
           }
         }
@@ -35,16 +36,39 @@
     };
   </script>
   <style>
+    :root {
+      --fs-xs: 11px;
+      --fs-sm: 12px;
+      --fs-base: 14px;
+      --fs-md: 15px;
+      --fs-lg: 20px;
+      --fs-xl: 24px;
+    }
     * { -webkit-tap-highlight-color: transparent; }
     body {
-      background: #0b0612;
-      color: #f8f5ff;
+      background: #0d0616;
+      color: #f7f4ff;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: var(--fs-base);
+      line-height: 1.4;
       overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
     }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 42, 133, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 42, 133, 0.32); border-radius: 999px; }
+
+    .ui-section-title { font-size: var(--fs-lg); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .ui-card-title { font-size: 13px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.3; text-transform: uppercase; }
+    .ui-card-sub { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.02em; line-height: 1.3; }
+    .ui-meta { font-size: var(--fs-sm); font-weight: 500; color: rgba(255,255,255,0.68); }
+    .ui-pill { font-size: var(--fs-xs); font-weight: 700; line-height: 1.1; }
+    .ui-btn { font-size: 13px; font-weight: 800; line-height: 1.2; }
+
+    .surface-card {
+      background: rgba(36, 19, 56, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
 
     input[type="range"].volume-slider {
       -webkit-appearance: none;
@@ -61,7 +85,7 @@
       height: 18px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
       cursor: pointer;
       border: 2px solid #ffd600;
     }
@@ -70,7 +94,7 @@
       height: 18px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
       cursor: pointer;
       border: 2px solid #ffd600;
     }
@@ -99,112 +123,125 @@
     .ambient-bg {
       background-size: cover;
       background-position: center;
-      filter: blur(55px) saturate(1.35) brightness(0.38);
+      filter: blur(58px) saturate(1.25) brightness(0.32);
     }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .cover-spin { animation: spinSlow 24s linear infinite; }
+    .cover-spin-paused { animation: spinSlow 24s linear infinite; animation-play-state: paused; }
   </style>
 </head>
 <body class="min-h-screen flex justify-center items-start md:items-center md:py-4">
 
   <div id="app-shell" class="relative w-full max-w-md min-h-screen md:min-h-[820px] md:h-[92vh] md:rounded-[34px] bg-rbg overflow-hidden flex flex-col shadow-2xl border border-white/10">
 
-    <div id="ambient-bg" class="ambient-bg absolute inset-0 pointer-events-none z-0 scale-125 opacity-90" style="background-image: url('./icon-512.png');"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-[#1d0c33]/80 via-[#120a1c]/85 to-[#0d0615]/95 pointer-events-none z-0"></div>
+    <div id="ambient-bg" class="ambient-bg absolute inset-0 pointer-events-none z-0 scale-125 opacity-85" style="background-image: url('./icon-512.png');"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#1e0c36]/82 via-[#140921]/88 to-[#0e0617]/96 pointer-events-none z-0"></div>
 
     <!-- Top Header -->
-    <header class="relative z-20 flex items-center justify-between px-4 pt-4 pb-3 border-b border-white/5 bg-[#120a1c]/55 backdrop-blur-md">
-      <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/40 border border-white/10 text-[11px] font-semibold">
+    <header class="relative z-20 flex items-center justify-between px-4 pt-4 pb-3 border-b border-white/10 bg-[#180b29]/80 backdrop-blur-md">
+      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 border border-white/10 ui-pill tabular-nums">
         <span class="w-2 h-2 rounded-full bg-rgold live-dot"></span>
         <span id="listeners-count">LIVE</span>
       </div>
 
       <div class="flex flex-col items-center justify-center leading-none select-none">
         <div class="flex items-center justify-center gap-1.5">
-          <div class="w-7 h-7 rounded-full flex items-center justify-center shadow-lg shadow-rpink/30 overflow-hidden flex-shrink-0 bg-black/20">
-            <img id="header-logo-img" src="./icon-192.png" alt="Logo R Urbana" class="w-full h-full object-cover rounded-full">
+          <div class="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 bg-black/25 border border-white/10">
+            <img id="header-logo-img" src="./icon-192.png" alt="Logo R Urbana" class="w-full h-full object-cover">
           </div>
-          <div class="flex items-center gap-0.5 font-black italic tracking-tight text-base">
+          <div class="flex items-center gap-1 font-black italic tracking-tight text-[var(--fs-md)]">
             <span class="text-white">R</span>
             <span class="text-rgold">URBANA</span>
           </div>
         </div>
-        <div class="text-[8.5px] font-bold tracking-[0.22em] text-white/70 mt-0.5 uppercase">El sonido de la calle</div>
+        <div class="text-[9px] font-semibold tracking-[0.22em] text-white/65 mt-1 uppercase">El sonido de la calle</div>
       </div>
 
       <button id="btn-share" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition flex items-center justify-center text-white" aria-label="Compartir emisora">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
         </svg>
       </button>
     </header>
 
     <!-- Main Scrollable Content Area -->
-    <main class="relative z-10 flex-1 overflow-y-auto pb-24 px-4 pt-3">
+    <main class="relative z-10 flex-1 overflow-y-auto pb-24 px-4 pt-3.5">
 
       <!-- TAB 1: EN VIVO -->
       <section id="view-live" class="tab-view flex flex-col items-center">
-        <div id="live-cover-wrap" class="relative w-[78%] max-w-[285px] aspect-square mt-2 rounded-[26px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)] border border-white/15 bg-rcard transition-transform duration-500">
+        <div id="live-cover-wrap" class="relative w-[76%] max-w-[280px] aspect-square mt-2 rounded-full overflow-hidden shadow-[0_18px_42px_rgba(0,0,0,0.6)] border-2 border-white/15 bg-rcard cover-spin-paused transition-transform duration-500">
           <img id="live-cover" src="./icon-512.png" alt="Portada de canción" class="w-full h-full object-cover transition-opacity duration-500">
+          <div class="absolute inset-0 m-auto w-9 h-9 rounded-full bg-[#140921]/90 border-2 border-white/25 pointer-events-none"></div>
           <div id="live-cover-loader" class="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center hidden">
             <div class="w-8 h-8 border-2 border-rgold border-t-transparent rounded-full animate-spin"></div>
           </div>
         </div>
 
-        <div class="mt-4 inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-rgold text-[#120a1c] text-[11px] font-black tracking-wider shadow-lg shadow-rgold/20">
+        <div class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rgold text-[#140921] ui-pill uppercase tracking-wider">
           <span class="w-2 h-2 rounded-full bg-rpinkDark live-dot"></span>
-          AHORA SUENA
+          Ahora suena
         </div>
 
-        <h1 id="live-title" class="mt-2.5 text-2xl font-black text-center tracking-tight uppercase leading-tight px-2">R URBANA</h1>
-        <p id="live-artist" class="mt-1 text-sm font-semibold text-white/70 text-center uppercase tracking-wide">En directo</p>
+        <h1 id="live-title" class="mt-2.5 text-[var(--fs-xl)] font-extrabold text-center tracking-tight uppercase leading-tight px-2">R URBANA</h1>
+        <p id="live-artist" class="mt-1 text-[var(--fs-base)] font-bold text-rrose text-center uppercase tracking-wider">En directo</p>
 
         <div class="mt-4 w-full flex flex-wrap items-center justify-center gap-2">
-          <button onclick="reactEmoji('fire')" class="reaction-btn flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/10 text-xs font-bold transition">
+          <button onclick="reactEmoji('fire')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl surface-card hover:bg-white/10 active:scale-95 ui-pill tabular-nums transition">
             <span>🔥</span><span id="rx-fire">0</span>
           </button>
-          <button onclick="reactEmoji('heart')" class="reaction-btn flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/10 text-xs font-bold transition">
+          <button onclick="reactEmoji('heart')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl surface-card hover:bg-white/10 active:scale-95 ui-pill tabular-nums transition">
             <span>❤️</span><span id="rx-heart">0</span>
           </button>
-          <button onclick="reactEmoji('love')" class="reaction-btn flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/10 text-xs font-bold transition">
+          <button onclick="reactEmoji('love')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl surface-card hover:bg-white/10 active:scale-95 ui-pill tabular-nums transition">
             <span>😍</span><span id="rx-love">0</span>
           </button>
-          <button onclick="reactEmoji('hands')" class="reaction-btn flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/10 text-xs font-bold transition">
+          <button onclick="reactEmoji('hands')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl surface-card hover:bg-white/10 active:scale-95 ui-pill tabular-nums transition">
             <span>🙌</span><span id="rx-hands">0</span>
           </button>
-          <button id="btn-vote-fanchart" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-rgold/20 border border-rgold/45 text-rgold text-xs font-extrabold active:scale-95 transition">
+          <button id="btn-vote-fanchart" class="flex items-center gap-1 px-3 py-1.5 rounded-xl surface-card border-rgold/40 text-rgold ui-pill active:scale-95 transition">
             <span>★ Votar en Fan Chart</span>
           </button>
         </div>
 
-        <button id="btn-like-song" class="mt-3.5 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white/5 hover:bg-rpink/15 border border-rpink/60 text-sm font-semibold active:scale-95 transition">
-          <svg id="like-song-icon" class="w-4 h-4 text-rpink" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button id="btn-like-song" class="mt-3.5 flex items-center gap-2.5 px-5 py-2.5 rounded-2xl surface-card border-rpink/50 ui-btn font-semibold active:scale-95 transition">
+          <svg class="w-4 h-4 text-rpink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
           </svg>
           <span>Me gusta esta canción</span>
-          <span id="live-like-count" class="px-2 py-0.5 rounded-full bg-white/10 text-xs font-bold">0</span>
+          <span id="live-like-count" class="px-2 py-0.5 rounded-md bg-white/10 ui-pill tabular-nums">0</span>
         </button>
 
-        <div class="mt-5 w-full flex items-center justify-center gap-6">
-          <button id="btn-play" class="w-[74px] h-[74px] rounded-full bg-gradient-to-br from-rpink to-rpinkDark text-white shadow-[0_10px_30px_rgba(255,42,133,0.45)] flex items-center justify-center active:scale-95 transition" aria-label="Reproducir o pausar">
-            <svg id="icon-play" class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-            <svg id="icon-pause" class="hidden w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+        <div class="mt-5 w-full flex items-center justify-center gap-5">
+          <button id="btn-play" class="w-[70px] h-[70px] rounded-full bg-rpink hover:bg-rpinkDark text-white shadow-[0_10px_28px_rgba(255,42,133,0.38)] flex items-center justify-center active:scale-95 transition" aria-label="Reproducir o pausar">
+            <svg id="icon-play" class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+            <svg id="icon-pause" class="hidden w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
           </button>
 
-          <button id="btn-timer" class="flex flex-col items-center justify-center px-6 py-3 rounded-[22px] bg-white/10 hover:bg-white/15 border border-white/15 active:scale-95 transition">
-            <svg class="w-5 h-5 text-white/90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          <button id="btn-timer" class="flex flex-col items-center justify-center px-5 py-3 rounded-2xl surface-card hover:bg-white/10 active:scale-95 transition">
+            <svg class="w-5 h-5 text-white/85" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
             </svg>
-            <span id="timer-label" class="text-[11px] font-bold mt-0.5">Temporizador</span>
+            <span id="timer-label" class="ui-pill mt-0.5 text-white/85">Temporizador</span>
           </button>
         </div>
 
-        <div class="mt-5 w-full flex items-center gap-3 px-2">
+        <div class="mt-5 w-full flex items-center gap-3 px-1">
           <button id="btn-mute" class="text-white/75 hover:text-white transition" aria-label="Silenciar">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
             </svg>
           </button>
           <input id="volume-slider" type="range" min="0" max="100" value="75" class="volume-slider flex-1">
-          <span id="volume-label" class="text-xs font-bold text-white/85 w-9 text-right">75%</span>
+          <span id="volume-label" class="ui-pill text-white/85 w-9 text-right tabular-nums">75%</span>
         </div>
 
         <div class="mt-5 flex items-center justify-center gap-3">
@@ -216,158 +253,165 @@
             <span class="eq-bar h-3 bg-rpink" style="animation-delay:0.35s"></span>
             <span class="eq-bar h-4 bg-rgold" style="animation-delay:0.5s"></span>
           </div>
-          <span id="stream-status-text" class="text-xs font-semibold text-white/75">R Urbana · Listo para reproducir</span>
+          <span id="stream-status-text" class="ui-meta">R Urbana · Listo para reproducir</span>
         </div>
       </section>
 
       <!-- TAB 2: RECIENTES -->
       <section id="view-recent" class="tab-view hidden">
-        <div class="flex items-center justify-between mb-3 mt-1">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-rpink/20 border border-rpink/40 flex items-center justify-center text-rpink text-sm font-black">↻</span>
-            <h2 class="text-xl font-black tracking-tight">Historial de canciones</h2>
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-rpink" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v5h5M12 7v5l3 2"></path>
+            </svg>
+            <h2 class="ui-section-title">Historial de canciones</h2>
           </div>
-          <button type="button" onclick="recentPage = 1; renderRecent();" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Actualizar historial">↻</button>
+          <button type="button" onclick="recentPage = 1; renderRecent();" class="w-9 h-9 rounded-full surface-card hover:bg-white/10 flex items-center justify-center ui-btn transition" aria-label="Actualizar historial">↻</button>
         </div>
 
-        <div class="relative mb-2.5">
-          <input id="recent-search" type="text" placeholder="Buscar canción o artista..." oninput="recentPage = 1; renderRecent();" class="w-full px-4 py-2.5 rounded-2xl bg-rcard/90 border border-white/15 text-sm placeholder:text-white/45 focus:outline-none focus:border-rpink">
-        </div>
+        <input id="recent-search" type="text" placeholder="Buscar canción o artista..." oninput="recentPage = 1; renderRecent();" class="w-full px-4 py-2.5 rounded-2xl surface-card text-[var(--fs-base)] placeholder:text-white/40 mb-2.5 focus:outline-none focus:border-rpink/70">
 
-        <button id="btn-recent-24h" type="button" onclick="toggleRecent24h()" class="w-full mb-3 px-4 py-2.5 rounded-2xl bg-rcard/75 border border-white/10 text-left text-xs font-bold text-white/85 flex items-center justify-between active:scale-[0.99] transition">
+        <button id="btn-recent-24h" type="button" onclick="toggleRecent24h()" class="w-full mb-3 px-4 py-2.5 rounded-2xl surface-card text-left ui-meta text-white/85 flex items-center justify-between active:scale-[0.99] transition">
           <span id="recent-filter-label">▸ Filtros · Todo el historial</span>
-          <span id="recent-24h-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-white/70">24h OFF</span>
+          <span id="recent-24h-badge" class="px-2 py-0.5 rounded-md bg-white/10 ui-pill text-white/70">24h OFF</span>
         </button>
 
         <div class="flex items-center justify-between gap-2 mb-3">
-          <div id="recent-summary-text" class="text-[11px] font-semibold text-white/65">0 reproducciones</div>
-          <div class="inline-flex rounded-full bg-black/45 p-1 border border-white/10">
-            <button id="tz-btn-es" type="button" onclick="setRecentTz('es')" class="px-3 py-1 rounded-full text-[11px] font-black bg-rgold text-[#120a1c] transition">España</button>
-            <button id="tz-btn-local" type="button" onclick="setRecentTz('local')" class="px-3 py-1 rounded-full text-[11px] font-bold text-white/75 transition">Hora local</button>
+          <div id="recent-summary-text" class="ui-meta tabular-nums">0 reproducciones</div>
+          <div class="inline-flex rounded-xl bg-black/35 p-0.5 border border-white/10">
+            <button id="tz-btn-es" type="button" onclick="setRecentTz('es')" class="px-3 py-1.5 rounded-[10px] ui-pill bg-rgold text-[#140921] transition">España</button>
+            <button id="tz-btn-local" type="button" onclick="setRecentTz('local')" class="px-3 py-1.5 rounded-[10px] ui-pill text-white/75 transition">Hora local</button>
           </div>
         </div>
 
-        <div id="recent-date-header" class="mb-2.5 px-3.5 py-2 rounded-xl bg-rcard2/90 border border-white/10 text-xs font-extrabold text-white/90"></div>
+        <div id="recent-date-header" class="mb-2.5 px-3.5 py-2.5 rounded-2xl bg-rcard2/95 border border-white/10 text-[13px] font-bold text-white/95"></div>
 
         <div id="recent-list" class="space-y-2.5"></div>
 
         <div id="recent-pagination" class="mt-4 flex items-center justify-center gap-2">
-          <button id="btn-recent-prev" type="button" onclick="changeRecentPage(-1)" class="px-4 py-2 rounded-xl bg-rcard border border-white/15 text-xs font-bold disabled:opacity-35">Anterior</button>
-          <span id="recent-page-info" class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs font-extrabold text-white/90">Página 1 de 1</span>
-          <button id="btn-recent-next" type="button" onclick="changeRecentPage(1)" class="px-4 py-2 rounded-xl bg-rcard border border-white/15 text-xs font-bold disabled:opacity-35">Siguiente</button>
+          <button id="btn-recent-prev" type="button" onclick="changeRecentPage(-1)" class="px-4 py-2 rounded-xl surface-card ui-pill disabled:opacity-35">Anterior</button>
+          <span id="recent-page-info" class="px-3 py-2 rounded-xl bg-black/30 border border-white/10 ui-pill text-white/90 tabular-nums">Página 1 de 1</span>
+          <button id="btn-recent-next" type="button" onclick="changeRecentPage(1)" class="px-4 py-2 rounded-xl surface-card ui-pill disabled:opacity-35">Siguiente</button>
         </div>
       </section>
 
       <!-- TAB 3: SOLICITUDES -->
       <section id="view-requests" class="tab-view hidden">
-        <div class="flex items-center justify-between mb-3 mt-1">
-          <div class="flex items-center gap-2">
-            <span class="text-rpink text-lg font-black">♫</span>
-            <h2 class="text-xl font-black tracking-tight">Solicitudes musicales</h2>
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-rpink" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"></path>
+            </svg>
+            <h2 class="ui-section-title">Solicitudes musicales</h2>
           </div>
-          <button type="button" onclick="reloadLibrary(); reqPage = 1; renderRequests();" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Actualizar solicitudes">↻</button>
+          <button type="button" onclick="reloadLibrary(); reqPage = 1; renderRequests();" class="w-9 h-9 rounded-full surface-card hover:bg-white/10 flex items-center justify-center ui-btn transition" aria-label="Actualizar solicitudes">↻</button>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 mb-3">
-          <button id="subtab-req-queue" type="button" onclick="switchRequestSubtab('queue')" class="py-2.5 px-3 rounded-full bg-rgold text-[#120a1c] font-black text-sm transition">Recientes</button>
-          <button id="subtab-req-library" type="button" onclick="switchRequestSubtab('library')" class="py-2.5 px-3 rounded-full bg-rcard border border-white/15 text-white font-bold text-sm transition">+ Solicitar canción</button>
+          <button id="subtab-req-queue" type="button" onclick="switchRequestSubtab('queue')" class="py-2.5 px-3 rounded-full bg-rgold text-[#140921] ui-btn transition">Recientes</button>
+          <button id="subtab-req-library" type="button" onclick="switchRequestSubtab('library')" class="py-2.5 px-3 rounded-full surface-card text-white ui-btn transition">+ Solicitar canción</button>
         </div>
 
         <div id="req-panel-queue">
-          <input id="req-search" type="text" placeholder="Buscar canción o artista..." oninput="reqPage = 1; renderRequests();" class="w-full px-4 py-2.5 rounded-2xl bg-rcard/90 border border-white/15 text-sm placeholder:text-white/45 mb-2.5 focus:outline-none focus:border-rpink">
+          <input id="req-search" type="text" placeholder="Buscar canción o artista..." oninput="reqPage = 1; renderRequests();" class="w-full px-4 py-2.5 rounded-2xl surface-card text-[var(--fs-base)] placeholder:text-white/40 mb-2.5 focus:outline-none focus:border-rpink/70">
 
-          <button id="btn-req-7d" type="button" onclick="toggleReq7d()" class="w-full mb-2.5 px-4 py-2.5 rounded-2xl bg-rcard/75 border border-white/10 text-left text-xs font-bold text-white/85 flex items-center justify-between active:scale-[0.99] transition">
+          <button id="btn-req-7d" type="button" onclick="toggleReq7d()" class="w-full mb-2.5 px-4 py-2.5 rounded-2xl surface-card text-left ui-meta text-white/85 flex items-center justify-between active:scale-[0.99] transition">
             <span id="req-filter-label">▸ Filtrar · Todo el historial</span>
-            <span id="req-7d-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-white/70">7d OFF</span>
+            <span id="req-7d-badge" class="px-2 py-0.5 rounded-md bg-white/10 ui-pill text-white/70">7d OFF</span>
           </button>
 
-          <div id="req-summary-line" class="text-[11px] font-semibold text-white/65 mb-3">0 de 0 solicitudes · Hora España</div>
+          <div id="req-summary-line" class="ui-meta mb-3 tabular-nums">0 de 0 solicitudes · Hora España</div>
 
           <div id="requests-list" class="space-y-3"></div>
 
           <div id="req-pagination" class="mt-4 flex items-center justify-center gap-2">
-            <button id="btn-req-prev" type="button" onclick="changeReqPage(-1)" class="px-4 py-2 rounded-xl bg-rcard border border-white/15 text-xs font-bold disabled:opacity-35">Anterior</button>
-            <span id="req-page-info" class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs font-extrabold text-white/90">Página 1 de 1</span>
-            <button id="btn-req-next" type="button" onclick="changeReqPage(1)" class="px-4 py-2 rounded-xl bg-rcard border border-white/15 text-xs font-bold disabled:opacity-35">Siguiente</button>
+            <button id="btn-req-prev" type="button" onclick="changeReqPage(-1)" class="px-4 py-2 rounded-xl surface-card ui-pill disabled:opacity-35">Anterior</button>
+            <span id="req-page-info" class="px-3 py-2 rounded-xl bg-black/30 border border-white/10 ui-pill text-white/90 tabular-nums">Página 1 de 1</span>
+            <button id="btn-req-next" type="button" onclick="changeReqPage(1)" class="px-4 py-2 rounded-xl surface-card ui-pill disabled:opacity-35">Siguiente</button>
           </div>
         </div>
 
         <div id="req-panel-library" class="hidden">
           <div class="grid grid-cols-2 gap-2.5 mb-3">
-            <div class="p-3 rounded-2xl bg-rcard/90 border border-white/10">
-              <div id="lib-total-count" class="text-sm font-black text-white">0</div>
-              <div class="text-[10px] text-white/60">Canciones en la biblioteca</div>
+            <div class="p-3 rounded-2xl surface-card">
+              <div id="lib-total-count" class="ui-btn text-white tabular-nums">0</div>
+              <div class="ui-card-sub text-white/60">Canciones en la biblioteca</div>
             </div>
-            <div class="p-3 rounded-2xl bg-rcard/90 border border-white/10">
-              <div id="req-quota-count" class="text-sm font-black text-white">3/3</div>
-              <div class="text-[10px] text-white/60">Solicitudes restantes</div>
+            <div class="p-3 rounded-2xl surface-card">
+              <div id="req-quota-count" class="ui-btn text-white tabular-nums">3/3</div>
+              <div class="ui-card-sub text-white/60">Solicitudes restantes</div>
             </div>
           </div>
 
-          <form id="form-request-song" onsubmit="submitDirectRequest(event)" class="p-3.5 rounded-2xl bg-rcard border border-rgold/35 mb-3 space-y-2.5">
-            <div class="text-xs font-black text-rgold uppercase tracking-wide">Escribir y solicitar canción</div>
-            <input id="req-title-input" type="text" required placeholder="Nombre de la canción *" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm">
+          <form id="form-request-song" onsubmit="submitDirectRequest(event)" class="p-3.5 rounded-2xl surface-card border-rgold/35 mb-3 space-y-2.5">
+            <div class="ui-pill text-rgold uppercase tracking-wider">Escribir y solicitar canción</div>
+            <input id="req-title-input" type="text" required placeholder="Nombre de la canción *" class="w-full px-3.5 py-2.5 rounded-xl bg-black/35 border border-white/10 text-[var(--fs-base)]">
             <div class="grid grid-cols-2 gap-2">
-              <input id="req-artist-input" type="text" placeholder="Artista (opcional)" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs">
-              <input id="req-user-input" type="text" placeholder="Tu nombre (opcional)" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs">
+              <input id="req-artist-input" type="text" placeholder="Artista (opcional)" class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/10 text-[13px]">
+              <input id="req-user-input" type="text" placeholder="Tu nombre (opcional)" class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/10 text-[13px]">
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-full bg-gradient-to-r from-rpink to-rpinkDark text-white font-black text-sm active:scale-95 transition">Enviar solicitud</button>
-            <p id="req-live-status" class="text-[11px] text-rgold/90 text-center min-h-[16px]"></p>
+            <button type="submit" class="w-full py-2.5 rounded-full bg-rpink hover:bg-rpinkDark text-white ui-btn active:scale-95 transition">Enviar solicitud</button>
+            <p id="req-live-status" class="ui-card-sub text-rgold/90 text-center min-h-[16px]"></p>
           </form>
 
-          <input id="lib-search" type="text" placeholder="O busca en la biblioteca..." oninput="renderLibrary()" class="w-full px-4 py-2.5 rounded-2xl bg-rcard border border-white/10 text-sm mb-3">
+          <input id="lib-search" type="text" placeholder="O busca en la biblioteca..." oninput="renderLibrary()" class="w-full px-4 py-2.5 rounded-2xl surface-card text-[var(--fs-base)] mb-3">
           <div id="library-list" class="space-y-2.5"></div>
-          <p id="lib-count-text" class="text-[11px] text-white/55 mt-3 text-center"></p>
+          <p id="lib-count-text" class="ui-card-sub text-white/55 mt-3 text-center"></p>
         </div>
       </section>
 
       <!-- TAB 4: COMUNIDAD -->
       <section id="view-community" class="tab-view hidden">
-        <div class="flex items-center justify-between mb-3 mt-1">
-          <div class="flex items-center gap-2">
-            <span class="text-rpink text-lg font-black">💬</span>
-            <h2 class="text-xl font-black tracking-tight">Comunidad</h2>
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-rpink" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+            </svg>
+            <h2 class="ui-section-title">Comunidad</h2>
           </div>
-          <span class="px-3 py-1 rounded-full bg-rcard border border-rgold/45 text-xs font-extrabold text-rgold">★ <span id="community-avg">—</span></span>
+          <span class="px-3 py-1 rounded-full surface-card border-rgold/40 ui-pill text-rgold tabular-nums">★ <span id="community-avg">—</span></span>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 mb-3">
-          <button type="button" onclick="openModal('modal-comment')" class="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-rpink to-rpinkDark text-white font-extrabold text-sm shadow-lg shadow-rpink/25 active:scale-95 transition">✎ Escribir</button>
-          <button type="button" id="btn-com-filter" onclick="toggleCommunityFilter()" class="py-2.5 px-4 rounded-2xl bg-rcard border border-white/15 text-white font-bold text-sm active:scale-95 transition">▽ Filtrar</button>
+          <button type="button" onclick="openModal('modal-comment')" class="py-2.5 px-4 rounded-full bg-rpink hover:bg-rpinkDark text-white ui-btn active:scale-95 transition">✎ Escribir</button>
+          <button type="button" id="btn-com-filter" onclick="toggleCommunityFilter()" class="py-2.5 px-4 rounded-full surface-card text-white ui-btn active:scale-95 transition">▽ Filtrar</button>
         </div>
 
         <div class="flex items-center justify-between mb-3">
-          <span id="community-count-text" class="text-xs font-semibold text-white/65">0 comentarios</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">Actualizado</span>
+          <span id="community-count-text" class="ui-meta tabular-nums">0 comentarios</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/35 text-emerald-300 ui-pill">Actualizado</span>
         </div>
 
-        <div id="community-list" class="space-y-3"></div>
+        <div id="community-list" class="space-y-2.5"></div>
       </section>
 
       <!-- TAB 5: TOP 10 -->
       <section id="view-top10" class="tab-view hidden">
-        <div class="flex items-center justify-between mt-1">
-          <div class="flex items-center gap-2">
-            <span class="text-rpink text-lg font-black">🏆</span>
-            <h2 class="text-xl font-black tracking-tight">R Urbana Chart</h2>
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-rpink" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 01-3-4.58V5h4m10 2h4v2.42A5 5 0 0117 12m-9-7h8v5a4 4 0 01-8 0V5z"></path>
+            </svg>
+            <h2 class="ui-section-title">R Urbana Chart</h2>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="renderTop10()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs transition" aria-label="Actualizar Chart">↻</button>
+            <button type="button" onclick="renderTop10()" class="w-8 h-8 rounded-full surface-card hover:bg-white/10 flex items-center justify-center ui-pill transition" aria-label="Actualizar Chart">↻</button>
             <div class="text-right leading-tight">
-              <div class="text-[10px] font-bold text-emerald-300">● En vivo</div>
-              <div id="top10-clock-es" class="text-[10px] font-extrabold text-white/75 tabular-nums"></div>
+              <div class="text-[10px] font-semibold text-emerald-300">● En vivo</div>
+              <div id="top10-clock-es" class="text-[10px] font-bold text-white/75 tabular-nums"></div>
             </div>
           </div>
         </div>
-        <p class="text-xs text-white/65 mt-0.5 mb-2.5">Las 10 más votadas por los oyentes</p>
+        <p class="ui-meta mt-0.5 mb-2.5">Las 10 más votadas por los oyentes</p>
 
-        <div class="inline-flex items-center px-3 py-1 rounded-full bg-rcard border border-white/10 text-[11px] font-semibold text-white/80 mb-3">
+        <div class="inline-flex items-center px-3 py-1 rounded-full surface-card ui-pill text-white/80 mb-3">
           Votos acumulados · Hora España
         </div>
 
         <div id="top10-podium" class="grid grid-cols-3 gap-2 items-end mb-4"></div>
 
-        <div class="flex items-center justify-between text-[11px] font-bold text-white/55 px-1 mb-2">
+        <div class="flex items-center justify-between ui-card-sub text-white/55 px-1 mb-2">
           <span>Puesto · Canción / artista</span>
           <span>Votos</span>
         </div>
@@ -376,65 +420,80 @@
     </main>
 
     <!-- Bottom Nav -->
-    <nav class="relative z-30 border-t border-white/10 bg-[#160c23]/95 backdrop-blur-xl px-2 py-2 flex items-center justify-around">
-      <button onclick="switchTab('live')" data-tab="live" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-white bg-rpink/20 border border-rpink/50">🏠<span class="text-[10px] font-bold mt-0.5">En vivo</span></button>
-      <button onclick="switchTab('recent')" data-tab="recent" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-white/60">🕒<span class="text-[10px] font-bold mt-0.5">Recientes</span></button>
-      <button onclick="switchTab('requests')" data-tab="requests" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-white/60">🎵<span class="text-[10px] font-bold mt-0.5">Solicitudes</span></button>
-      <button onclick="switchTab('community')" data-tab="community" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-white/60">💬<span class="text-[10px] font-bold mt-0.5">Comunidad</span></button>
-      <button onclick="switchTab('top10')" data-tab="top10" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-white/60">🏆<span class="text-[10px] font-bold mt-0.5">Top 10</span></button>
+    <nav class="relative z-30 border-t border-white/10 bg-[#180b29]/95 backdrop-blur-xl px-1.5 py-2 flex items-center justify-around">
+      <button onclick="switchTab('live')" data-tab="live" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-xl text-white bg-rpink/20 border border-rpink/50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"></path></svg>
+        <span class="ui-pill mt-0.5">En vivo</span>
+      </button>
+      <button onclick="switchTab('recent')" data-tab="recent" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-xl text-white/60">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+        <span class="ui-pill mt-0.5">Recientes</span>
+      </button>
+      <button onclick="switchTab('requests')" data-tab="requests" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-xl text-white/60">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2z"></path></svg>
+        <span class="ui-pill mt-0.5">Solicitudes</span>
+      </button>
+      <button onclick="switchTab('community')" data-tab="community" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-xl text-white/60">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.4-4 8-9 8a9.8 9.8 0 01-4.2-.9L3 20l1.4-3.7A7.7 7.7 0 013 12c0-4.4 4-8 9-8s9 3.6 9 8z"></path></svg>
+        <span class="ui-pill mt-0.5">Comunidad</span>
+      </button>
+      <button onclick="switchTab('top10')" data-tab="top10" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-xl text-white/60">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 01-3-4.6V5h4m10 2h4v2.4a5 5 0 01-3 4.6M8 5h8v5a4 4 0 01-8 0V5z"></path></svg>
+        <span class="ui-pill mt-0.5">Top 10</span>
+      </button>
     </nav>
 
     <!-- Modals -->
     <div id="modal-comment" class="app-modal hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="w-full max-w-sm rounded-3xl bg-rcard border border-white/15 p-5">
-        <div class="flex justify-between mb-3"><h3 class="font-black">Deja tu mensaje</h3><button onclick="closeModal('modal-comment')">✕</button></div>
+      <div class="w-full max-w-sm rounded-2xl surface-card p-5">
+        <div class="flex justify-between mb-3"><h3 class="ui-btn">Deja tu mensaje</h3><button onclick="closeModal('modal-comment')">✕</button></div>
         <form id="form-comment" class="space-y-3">
-          <input id="com-name-input" required placeholder="Tu nombre" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/15 text-sm">
-          <textarea id="com-text-input" required maxlength="240" rows="3" placeholder="¡Excelente programación!" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-sm"></textarea>
-          <button type="submit" class="w-full py-3 rounded-full bg-rpink font-extrabold text-sm">Publicar</button>
+          <input id="com-name-input" required placeholder="Tu nombre" class="w-full px-3.5 py-2.5 rounded-xl bg-black/35 border border-white/10 text-[var(--fs-base)]">
+          <textarea id="com-text-input" required maxlength="240" rows="3" placeholder="¡Excelente programación!" class="w-full px-3.5 py-2 rounded-xl bg-black/35 border border-white/10 text-[var(--fs-base)]"></textarea>
+          <button type="submit" class="w-full py-3 rounded-full bg-rpink ui-btn">Publicar</button>
         </form>
       </div>
     </div>
 
     <div id="modal-timer" class="app-modal hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="w-full max-w-xs rounded-3xl bg-rcard border border-white/15 p-5 text-center">
-        <div class="flex justify-between mb-3"><h3 class="font-black">Temporizador</h3><button onclick="closeModal('modal-timer')">✕</button></div>
+      <div class="w-full max-w-xs rounded-2xl surface-card p-5 text-center">
+        <div class="flex justify-between mb-3"><h3 class="ui-btn">Temporizador</h3><button onclick="closeModal('modal-timer')">✕</button></div>
         <div class="grid grid-cols-2 gap-2 mb-3">
-          <button onclick="setSleepTimer(15)" class="py-2 rounded-xl bg-white/10 text-sm font-bold">15 min</button>
-          <button onclick="setSleepTimer(30)" class="py-2 rounded-xl bg-white/10 text-sm font-bold">30 min</button>
-          <button onclick="setSleepTimer(45)" class="py-2 rounded-xl bg-white/10 text-sm font-bold">45 min</button>
-          <button onclick="setSleepTimer(60)" class="py-2 rounded-xl bg-white/10 text-sm font-bold">60 min</button>
+          <button onclick="setSleepTimer(15)" class="py-2 rounded-xl bg-white/10 ui-btn">15 min</button>
+          <button onclick="setSleepTimer(30)" class="py-2 rounded-xl bg-white/10 ui-btn">30 min</button>
+          <button onclick="setSleepTimer(45)" class="py-2 rounded-xl bg-white/10 ui-btn">45 min</button>
+          <button onclick="setSleepTimer(60)" class="py-2 rounded-xl bg-white/10 ui-btn">60 min</button>
         </div>
-        <button onclick="setSleepTimer(0)" class="w-full py-2 rounded-xl bg-black/40 text-xs font-bold">Desactivar</button>
+        <button onclick="setSleepTimer(0)" class="w-full py-2 rounded-xl bg-black/40 ui-pill">Desactivar</button>
       </div>
     </div>
 
     <div id="modal-req-detail" class="app-modal hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="w-full max-w-sm rounded-3xl bg-rcard border border-white/15 p-5 space-y-3">
+      <div class="w-full max-w-sm rounded-2xl surface-card p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-black text-base">Detalle de solicitud</h3>
+          <h3 class="ui-btn">Detalle de solicitud</h3>
           <button type="button" onclick="closeModal('modal-req-detail')">✕</button>
         </div>
         <div class="flex items-center gap-3">
-          <img id="req-detail-cover" src="./icon-512.png" class="w-16 h-16 rounded-2xl object-cover border border-white/10">
+          <img id="req-detail-cover" src="./icon-512.png" class="w-16 h-16 rounded-xl object-cover border border-white/10">
           <div class="min-w-0">
-            <div id="req-detail-title" class="font-black text-sm uppercase truncate"></div>
-            <div id="req-detail-artist" class="text-xs text-white/65 truncate"></div>
+            <div id="req-detail-title" class="ui-card-title truncate"></div>
+            <div id="req-detail-artist" class="ui-card-sub text-rrose truncate"></div>
           </div>
         </div>
-        <div class="text-xs space-y-1 bg-black/30 rounded-2xl p-3 border border-white/10">
+        <div class="ui-meta space-y-1 bg-black/30 rounded-xl p-3 border border-white/10">
           <div><span class="text-white/55">Estado:</span> <span id="req-detail-status" class="font-bold text-rgold"></span></div>
-          <div><span class="text-white/55">Solicitada por:</span> <span id="req-detail-user" class="font-bold"></span></div>
-          <div><span class="text-white/55">Hora (España):</span> <span id="req-detail-time" class="font-bold"></span></div>
+          <div><span class="text-white/55">Solicitada por:</span> <span id="req-detail-user" class="font-semibold text-white"></span></div>
+          <div><span class="text-white/55">Hora (España):</span> <span id="req-detail-time" class="font-semibold text-white"></span></div>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button id="req-detail-vote" type="button" class="py-2.5 rounded-full bg-white/10 border border-white/15 text-xs font-black text-rgold">★ Votar Chart</button>
-          <button id="req-detail-reorder" type="button" class="py-2.5 rounded-full bg-rpink text-xs font-black text-white">Pedir de nuevo</button>
+          <button id="req-detail-vote" type="button" class="py-2.5 rounded-full bg-white/10 border border-white/15 ui-pill text-rgold">★ Votar Chart</button>
+          <button id="req-detail-reorder" type="button" class="py-2.5 rounded-full bg-rpink ui-pill text-white">Pedir de nuevo</button>
         </div>
       </div>
     </div>
 
-    <div id="toast" class="pointer-events-none opacity-0 transition-opacity fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-rgold text-[#120a1c] text-xs font-black text-center max-w-[90vw]"></div>
+    <div id="toast" class="pointer-events-none opacity-0 transition-opacity fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-rgold text-[#140921] ui-pill text-center max-w-[90vw]"></div>
     <audio id="radio-audio" preload="none"></audio>
   </div>
 
@@ -508,7 +567,7 @@
         month: 'long',
         year: 'numeric'
       }).format(ref);
-      const cap = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      const cap = formatted.replace(/\b\p{L}/gu, ch => ch.toUpperCase());
       return `Hoy · ${cap}`;
     }
 
@@ -576,11 +635,11 @@
       const qBtn = document.getElementById('subtab-req-queue');
       const lBtn = document.getElementById('subtab-req-library');
       qBtn.className = !isLib
-        ? 'py-2.5 px-3 rounded-full bg-rgold text-[#120a1c] font-black text-sm transition'
-        : 'py-2.5 px-3 rounded-full bg-rcard border border-white/15 text-white font-bold text-sm transition';
+        ? 'py-2.5 px-3 rounded-full bg-rgold text-[#140921] ui-btn transition'
+        : 'py-2.5 px-3 rounded-full surface-card text-white ui-btn transition';
       lBtn.className = isLib
-        ? 'py-2.5 px-3 rounded-full bg-rgold text-[#120a1c] font-black text-sm transition'
-        : 'py-2.5 px-3 rounded-full bg-rcard border border-white/15 text-white font-bold text-sm transition';
+        ? 'py-2.5 px-3 rounded-full bg-rgold text-[#140921] ui-btn transition'
+        : 'py-2.5 px-3 rounded-full surface-card text-white ui-btn transition';
     }
 
     function setRecentTz(mode) {
@@ -588,11 +647,11 @@
       const esBtn = document.getElementById('tz-btn-es');
       const locBtn = document.getElementById('tz-btn-local');
       if (mode === 'es') {
-        esBtn.className = 'px-3 py-1 rounded-full text-[11px] font-black bg-rgold text-[#120a1c] transition';
-        locBtn.className = 'px-3 py-1 rounded-full text-[11px] font-bold text-white/75 transition';
+        esBtn.className = 'px-3 py-1.5 rounded-[10px] ui-pill bg-rgold text-[#140921] transition';
+        locBtn.className = 'px-3 py-1.5 rounded-[10px] ui-pill text-white/75 transition';
       } else {
-        locBtn.className = 'px-3 py-1 rounded-full text-[11px] font-black bg-rgold text-[#120a1c] transition';
-        esBtn.className = 'px-3 py-1 rounded-full text-[11px] font-bold text-white/75 transition';
+        locBtn.className = 'px-3 py-1.5 rounded-[10px] ui-pill bg-rgold text-[#140921] transition';
+        esBtn.className = 'px-3 py-1.5 rounded-[10px] ui-pill text-white/75 transition';
       }
       renderRecent();
     }
@@ -605,11 +664,11 @@
       if (recentOnly24h) {
         label.textContent = '▾ Filtros · Últimas 24 horas';
         badge.textContent = '24h ON';
-        badge.className = 'px-2 py-0.5 rounded-full bg-rgold text-[#120a1c] text-[10px] font-black';
+        badge.className = 'px-2 py-0.5 rounded-md bg-rgold text-[#140921] ui-pill';
       } else {
         label.textContent = '▸ Filtros · Todo el historial';
         badge.textContent = '24h OFF';
-        badge.className = 'px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-white/70';
+        badge.className = 'px-2 py-0.5 rounded-md bg-white/10 ui-pill text-white/70';
       }
       renderRecent();
     }
@@ -627,11 +686,11 @@
       if (reqOnly7d) {
         label.textContent = '▾ Filtrar · Últimos 7 días';
         badge.textContent = '7d ON';
-        badge.className = 'px-2 py-0.5 rounded-full bg-rgold text-[#120a1c] text-[10px] font-black';
+        badge.className = 'px-2 py-0.5 rounded-md bg-rgold text-[#140921] ui-pill';
       } else {
         label.textContent = '▸ Filtrar · Todo el historial';
         badge.textContent = '7d OFF';
-        badge.className = 'px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-white/70';
+        badge.className = 'px-2 py-0.5 rounded-md bg-white/10 ui-pill text-white/70';
       }
       renderRequests();
     }
@@ -646,10 +705,10 @@
       const btn = document.getElementById('btn-com-filter');
       if (communityOnly5Stars) {
         btn.textContent = '★ Solo 5/5';
-        btn.className = 'py-2.5 px-4 rounded-2xl bg-rgold/20 border border-rgold text-rgold font-extrabold text-sm active:scale-95 transition';
+        btn.className = 'py-2.5 px-4 rounded-full bg-rgold/20 border border-rgold text-rgold ui-btn active:scale-95 transition';
       } else {
         btn.textContent = '▽ Filtrar';
-        btn.className = 'py-2.5 px-4 rounded-2xl bg-rcard border border-white/15 text-white font-bold text-sm active:scale-95 transition';
+        btn.className = 'py-2.5 px-4 rounded-full surface-card text-white ui-btn active:scale-95 transition';
       }
       renderCommunity();
     }
@@ -749,14 +808,14 @@
       const pageItems = filtered.slice(start, start + RECENT_PER_PAGE);
 
       document.getElementById('recent-summary-text').textContent =
-        `${pageItems.length} de ${filtered.length} filtradas (${recentTracks.length} en historial)`;
+        `${pageItems.length} de ${filtered.length} reproducciones`;
 
       const refDate = filtered[0]?.playedAtDate || recentTracks[0]?.playedAtDate || new Date();
       document.getElementById('recent-date-header').textContent = formatDateHeaderInZone(refDate, tz);
 
       const listEl = document.getElementById('recent-list');
       if (!pageItems.length) {
-        listEl.innerHTML = '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard border border-white/10">No hay canciones que coincidan con el filtro.</div>';
+        listEl.innerHTML = '<div class="p-5 text-center ui-meta rounded-2xl surface-card">No hay canciones que coincidan con el filtro.</div>';
       } else {
         listEl.innerHTML = pageItems.map(t => {
           const title = decodeEntities(t.title || 'Sin título');
@@ -764,14 +823,14 @@
           const cover = t.cover || FALLBACK_COVER;
           const timeStr = formatTimeInZone(t.playedAtDate, tz);
           return `
-            <div class="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-rcard/90 border border-white/10 border-l-4 border-l-rpink">
-              <div class="w-11 text-xs font-black text-white/75 tabular-nums shrink-0">${timeStr}</div>
-              <img src="${cover}" onerror="this.src=FALLBACK_COVER" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-white/10">
+            <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl surface-card">
+              <div class="w-11 text-[13px] font-semibold text-white/65 tabular-nums shrink-0">${timeStr}</div>
+              <img src="${cover}" onerror="this.src=FALLBACK_COVER" class="w-11 h-11 rounded-xl object-cover shrink-0 border border-white/10">
               <div class="min-w-0 flex-1">
-                <div class="font-black text-xs uppercase truncate text-white">${title}</div>
-                <div class="text-[11px] font-semibold text-white/65 uppercase truncate">${artist}</div>
+                <div class="ui-card-title truncate text-white">${title}</div>
+                <div class="ui-card-sub text-rrose truncate mt-0.5">${artist}</div>
               </div>
-              <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-rgold/20 border border-white/15 text-xs font-black text-rgold shrink-0 active:scale-95 transition" title="Votar en R Urbana Chart">★</button>
+              <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-rgold/20 ui-pill text-rgold shrink-0 active:scale-95 transition" title="Votar en R Urbana Chart">★</button>
             </div>
           `;
         }).join('');
@@ -796,9 +855,12 @@
         ? `${filtered.length} mostradas`
         : 'Cargando biblioteca... mientras tanto puedes escribir y pedir arriba.';
       document.getElementById('library-list').innerHTML = filtered.slice(0, 60).map(s => `
-        <div class="flex items-center gap-3 p-3 rounded-2xl bg-rcard border border-white/10">
-          <div class="flex-1 min-w-0"><div class="font-extrabold text-xs uppercase truncate">${decodeEntities(s.title)}</div><div class="text-[11px] text-white/60 truncate">${decodeEntities(s.artist)}</div></div>
-          <button type="button" onclick="requestSong('${encodeURIComponent(String(s.id))}')" class="w-9 h-9 rounded-xl bg-rpink text-white font-black active:scale-95">+</button>
+        <div class="flex items-center gap-3 p-3 rounded-2xl surface-card">
+          <div class="flex-1 min-w-0">
+            <div class="ui-card-title truncate">${decodeEntities(s.title)}</div>
+            <div class="ui-card-sub text-rrose truncate mt-0.5">${decodeEntities(s.artist)}</div>
+          </div>
+          <button type="button" onclick="requestSong('${encodeURIComponent(String(s.id))}')" class="w-9 h-9 rounded-xl bg-rpink text-white ui-btn active:scale-95">+</button>
         </div>`).join('');
     }
 
@@ -858,6 +920,41 @@
       }
     }
 
+    function getRequestDisplayStatus(r) {
+      const raw = String(r.status || 'pending').toLowerCase();
+      if (raw === 'error' || raw === 'not_found') {
+        return { label: 'No encontrada', icon: '✕', cls: 'bg-rose-950/80 text-rose-300 border-rose-500/35' };
+      }
+      if (raw === 'played' || raw === 'done' || raw === 'reproducida') {
+        return { label: 'Reproducida', icon: '✓', cls: 'bg-emerald-950/80 text-emerald-300 border-emerald-500/35' };
+      }
+      if (raw === 'playing' || raw === 'now_playing') {
+        return { label: 'Sonando ahora', icon: 'ılı', cls: 'bg-rpink/20 text-pink-300 border-rpink/50' };
+      }
+
+      const reqTitle = decodeEntities(r.title || '').toLowerCase().trim();
+      const liveTitle = decodeEntities(nowPlaying.title || '').toLowerCase().trim();
+      if (reqTitle && liveTitle && (liveTitle.includes(reqTitle) || reqTitle.includes(liveTitle))) {
+        return { label: 'Sonando ahora', icon: 'ılı', cls: 'bg-rpink/20 text-pink-300 border-rpink/50' };
+      }
+
+      const reqTime = parsePlayedAt(r.createdAt)?.getTime() || 0;
+      const playedMatch = recentTracks.some(t => {
+        const tTime = t.playedAtDate?.getTime() || 0;
+        if (reqTime && tTime && tTime < reqTime - 60000) return false;
+        const rt = decodeEntities(t.title || '').toLowerCase().trim();
+        return reqTitle && rt && (rt.includes(reqTitle) || reqTitle.includes(rt));
+      });
+      if (playedMatch) {
+        return { label: 'Reproducida', icon: '✓', cls: 'bg-emerald-950/80 text-emerald-300 border-emerald-500/35' };
+      }
+
+      if (raw === 'queued') {
+        return { label: `En cola${r.queuedPos ? ' #' + r.queuedPos : ''}`, icon: '◔', cls: 'bg-amber-950/80 text-amber-300 border-amber-500/35' };
+      }
+      return { label: 'Pendiente', icon: '◔', cls: 'bg-amber-950/70 text-amber-300/90 border-amber-500/30' };
+    }
+
     function openRequestDetail(idx) {
       const r = window._filteredRequests?.[idx];
       if (!r) return;
@@ -868,12 +965,12 @@
       const title = decodeEntities(r.title || 'Sin título');
       const artist = decodeEntities(r.artist || 'R Urbana');
       const cover = r.artwork || r.cover || FALLBACK_COVER;
+      const st = getRequestDisplayStatus(r);
 
       document.getElementById('req-detail-cover').src = cover;
       document.getElementById('req-detail-title').textContent = title;
       document.getElementById('req-detail-artist').textContent = artist;
-      document.getElementById('req-detail-status').textContent =
-        r.status === 'queued' ? `En cola (pos ${r.queuedPos ?? 'próxima'})` : (r.status === 'error' ? 'No encontrada' : 'Pendiente');
+      document.getElementById('req-detail-status').textContent = st.label;
       document.getElementById('req-detail-user').textContent = decodeEntities(r.user || 'Oyente R Urbana');
       document.getElementById('req-detail-time').textContent = timeEs;
 
@@ -909,39 +1006,32 @@
 
       const listEl = document.getElementById('requests-list');
       if (!pageItems.length) {
-        listEl.innerHTML = '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard border border-white/10">Sin solicitudes aún.</div>';
+        listEl.innerHTML = '<div class="p-5 text-center ui-meta rounded-2xl surface-card">Sin solicitudes aún.</div>';
       } else {
         listEl.innerHTML = pageItems.map((r, i) => {
           const globalIdx = start + i;
           const title = decodeEntities(r.title || 'Sin título');
           const artist = decodeEntities(r.artist || 'R Urbana');
           const cover = r.artwork || r.cover || FALLBACK_COVER;
-          const st = r.status === 'queued'
-            ? `En cola #${r.queuedPos ?? ''}`
-            : r.status === 'error'
-              ? 'No encontrada'
-              : 'Pendiente';
-          const pillClass = r.status === 'queued'
-            ? 'bg-rgold/15 text-rgold border-rgold/40'
-            : r.status === 'error'
-              ? 'bg-rpink/15 text-rpink border-rpink/40'
-              : 'bg-white/10 text-rgold border-white/15';
+          const st = getRequestDisplayStatus(r);
 
           return `
-            <div class="p-3.5 rounded-2xl bg-rcard/95 border border-white/10 border-l-4 border-l-rpink space-y-3">
+            <div class="p-3.5 rounded-2xl surface-card space-y-3">
               <div class="flex items-center gap-3">
                 <img src="${cover}" onerror="this.src=FALLBACK_COVER" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-white/10">
                 <div class="min-w-0 flex-1">
-                  <div class="font-black text-xs uppercase leading-snug text-white line-clamp-2">${title}</div>
-                  <div class="text-[11px] font-semibold text-white/65 uppercase truncate mt-0.5">${artist}</div>
+                  <div class="ui-card-title text-white line-clamp-2">${title}</div>
+                  <div class="ui-card-sub text-white/65 truncate mt-0.5">${artist}</div>
                 </div>
               </div>
-              <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+              <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-white/10">
                 <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-full border text-[11px] font-extrabold ${pillClass}">🕒 ${st}</span>
-                  <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="w-7 h-7 rounded-full bg-white/10 hover:bg-rgold/20 text-rgold text-xs font-black active:scale-95 transition" title="Votar en R Urbana Chart">★</button>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border ui-pill ${st.cls}">
+                    <span>${st.icon}</span><span>${st.label}</span>
+                  </span>
+                  <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="w-7 h-7 rounded-full bg-white/10 hover:bg-rgold/20 text-rgold ui-pill active:scale-95 transition" title="Votar en R Urbana Chart">★</button>
                 </div>
-                <button type="button" onclick="openRequestDetail(${globalIdx})" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-bold text-white/90 transition">Ver detalles &gt;</button>
+                <button type="button" onclick="openRequestDetail(${globalIdx})" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 ui-pill text-white/90 transition">Ver detalles &gt;</button>
               </div>
             </div>
           `;
@@ -979,25 +1069,25 @@
             const likesCount = (Number(c.likes) || 0) + (isLiked ? 1 : 0);
 
             return `
-              <div class="p-4 rounded-2xl bg-rcard/95 border border-white/10 space-y-2.5">
+              <div class="p-4 rounded-2xl surface-card space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-8 h-8 rounded-full bg-rpink/20 border border-rpink/40 text-rpink font-black text-xs flex items-center justify-center shrink-0">${getInitials(name)}</div>
-                    <div class="font-extrabold text-sm text-white truncate">${name}</div>
+                    <div class="w-8 h-8 rounded-full bg-rpink/20 border border-rpink/40 text-rpink ui-pill flex items-center justify-center shrink-0">${getInitials(name)}</div>
+                    <div class="text-[13px] font-bold text-white truncate">${name}</div>
                   </div>
-                  <span class="px-2.5 py-1 rounded-full bg-black/40 border border-white/10 text-[11px] font-black text-rgold shrink-0">${stars} ${rating}/5</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-black/35 border border-white/10 ui-pill text-rgold shrink-0 tabular-nums">${stars} ${rating}/5</span>
                 </div>
-                <p class="text-sm text-white/90 leading-snug">${text}</p>
+                <p class="text-[13px] text-white/90 leading-relaxed">${text}</p>
                 <div class="flex items-center justify-between pt-1">
-                  <span class="text-[11px] font-semibold text-white/55">📅 ${dateStr}</span>
-                  <button type="button" onclick="toggleCommentLike('${encodeURIComponent(id)}')" class="px-3 py-1 rounded-full border text-xs font-bold flex items-center gap-1.5 transition ${isLiked ? 'bg-rpink/20 border-rpink text-rpink' : 'bg-black/35 border-white/10 text-white/80'}">
-                    <span>${isLiked ? '♥' : '♡'}</span><span>${likesCount}</span>
+                  <span class="ui-card-sub text-white/55 tabular-nums">📅 ${dateStr}</span>
+                  <button type="button" onclick="toggleCommentLike('${encodeURIComponent(id)}')" class="px-3 py-1 rounded-full border ui-pill flex items-center gap-1.5 transition ${isLiked ? 'bg-rpink/20 border-rpink text-rpink' : 'bg-black/30 border-white/10 text-white/80'}">
+                    <span>${isLiked ? '♥' : '♡'}</span><span class="tabular-nums">${likesCount}</span>
                   </button>
                 </div>
               </div>
             `;
           }).join('')
-        : '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard border border-white/10">Sin mensajes aún.</div>';
+        : '<div class="p-5 text-center ui-meta rounded-2xl surface-card">Sin mensajes aún.</div>';
     }
 
     document.getElementById('form-comment').addEventListener('submit', async (e) => {
@@ -1039,31 +1129,35 @@
 
       if (!sorted.length) {
         if (podiumEl) podiumEl.innerHTML = '';
-        if (listEl) listEl.innerHTML = '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard">Aún no hay votos. ¡Sé el primero en votar con ★ Votar en Fan Chart!</div>';
+        if (listEl) listEl.innerHTML = '<div class="p-5 text-center ui-meta rounded-2xl surface-card">Aún no hay votos. ¡Sé el primero en votar con ★ Votar en Fan Chart!</div>';
         return;
       }
 
-      const top3 = [sorted[1], sorted[0], sorted[2]];
+      const podiumEntries = [
+        sorted[1] ? { item: sorted[1], rank: 2 } : null,
+        sorted[0] ? { item: sorted[0], rank: 1 } : null,
+        sorted[2] ? { item: sorted[2], rank: 3 } : null
+      ].filter(Boolean);
+
       if (podiumEl) {
-        podiumEl.innerHTML = top3.map((item, idx) => {
-          if (!item) return '<div></div>';
-          const rank = idx === 1 ? 1 : (idx === 0 ? 2 : 3);
+        podiumEl.className = `grid ${podiumEntries.length === 1 ? 'grid-cols-1 max-w-[180px] mx-auto' : podiumEntries.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2 items-end mb-4`;
+        podiumEl.innerHTML = podiumEntries.map(({ item, rank }) => {
           const isFirst = rank === 1;
           const title = decodeEntities(item.title || '');
           const artist = decodeEntities(item.artist || '');
           const cover = item.cover || FALLBACK_COVER;
           return `
-            <div class="relative rounded-2xl border ${isFirst ? 'bg-rcard2 border-rgold shadow-[0_0_24px_rgba(255,214,0,0.18)] pt-6 pb-3 px-2 -mt-2' : 'bg-rcard/90 border-white/15 pt-5 pb-2.5 px-2'} text-center">
-              <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[10px] font-black ${isFirst ? 'bg-rgold text-[#120a1c]' : 'bg-rcard border border-white/20 text-white/85'}">
+            <div class="relative rounded-2xl border ${isFirst ? 'bg-rcard2 border-rgold pt-6 pb-3 px-2 -mt-2' : 'surface-card pt-5 pb-2.5 px-2'} text-center">
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full ui-pill ${isFirst ? 'bg-rgold text-[#140921]' : 'bg-rcard border border-white/15 text-white/85'}">
                 ${isFirst ? '♛ #1' : '#' + rank}
               </div>
               <div class="relative mx-auto w-full aspect-square rounded-xl overflow-hidden border border-white/10 mb-2">
                 <img src="${cover}" onerror="this.src=FALLBACK_COVER" class="w-full h-full object-cover">
-                <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 text-rgold text-[11px] font-black flex items-center justify-center" title="Votar">★</button>
+                <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/65 text-rgold ui-pill flex items-center justify-center" title="Votar">★</button>
               </div>
-              <div class="text-[11px] font-black uppercase leading-tight line-clamp-2 text-white">${title}</div>
-              <div class="text-[10px] text-white/65 uppercase truncate mt-0.5">${artist}</div>
-              <div class="text-xs font-black text-rgold mt-1.5">🎧 ${item.votes || 0}</div>
+              <div class="ui-card-title leading-tight line-clamp-2 text-white">${title}</div>
+              <div class="ui-card-sub text-rrose truncate mt-0.5">${artist}</div>
+              <div class="ui-btn text-rgold mt-1.5 tabular-nums">🎧 ${item.votes || 0}</div>
             </div>
           `;
         }).join('');
@@ -1076,16 +1170,16 @@
           const artist = decodeEntities(item.artist || '');
           const cover = item.cover || FALLBACK_COVER;
           return `
-            <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-rcard/90 border border-white/10 text-xs">
-              <span class="font-black text-rgold w-6 shrink-0">#${i + 4}</span>
+            <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl surface-card">
+              <span class="ui-btn text-rgold w-7 shrink-0 tabular-nums">#${i + 4}</span>
               <img src="${cover}" onerror="this.src=FALLBACK_COVER" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-white/10">
               <div class="flex-1 min-w-0">
-                <div class="font-black uppercase truncate text-white">${title}</div>
-                <div class="text-[10px] text-white/65 uppercase truncate">${artist}</div>
+                <div class="ui-card-title truncate text-white">${title}</div>
+                <div class="ui-card-sub text-rrose truncate mt-0.5">${artist}</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <span class="font-black text-white/90 tabular-nums">${item.votes || 0}</span>
-                <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="w-7 h-7 rounded-full bg-white/10 hover:bg-rgold/20 text-rgold font-black" title="Votar">★</button>
+                <span class="ui-pill text-white/90 tabular-nums">${item.votes || 0}</span>
+                <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="w-7 h-7 rounded-full bg-white/10 hover:bg-rgold/20 text-rgold ui-pill" title="Votar">★</button>
               </div>
             </div>
           `;
@@ -1103,6 +1197,7 @@
     });
 
     document.getElementById('btn-play').addEventListener('click', () => {
+      const wrap = document.getElementById('live-cover-wrap');
       const eq = document.getElementById('eq-container');
       if (!isPlaying) {
         if (audio.src !== streamUrl) audio.src = streamUrl;
@@ -1111,6 +1206,7 @@
         isPlaying = true;
         document.getElementById('icon-play').classList.add('hidden');
         document.getElementById('icon-pause').classList.remove('hidden');
+        wrap?.classList.replace('cover-spin-paused', 'cover-spin');
         eq.classList.remove('eq-paused');
         document.getElementById('stream-status-text').textContent = 'R Urbana · En directo';
       } else {
@@ -1118,6 +1214,7 @@
         isPlaying = false;
         document.getElementById('icon-play').classList.remove('hidden');
         document.getElementById('icon-pause').classList.add('hidden');
+        wrap?.classList.replace('cover-spin', 'cover-spin-paused');
         eq.classList.add('eq-paused');
         document.getElementById('stream-status-text').textContent = 'R Urbana · En pausa';
       }
@@ -1323,6 +1420,7 @@
 
       nowPlaying = { title, artist, cover: d.artwork || FALLBACK_COVER };
       renderLive();
+      renderRequests();
 
       if (key === lastArtworkKey) return;
       lastArtworkKey = key;
@@ -1345,6 +1443,7 @@
         };
       });
       renderRecent();
+      renderRequests();
     });
 
     async function loadLibrary() {

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#120a1c">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <title>R Urbana — El sonido de la calle | Planet Media Group</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          colors: { rbg: '#120a1c', rcard: '#1e122d', rpink: '#ff2a85', rpinkDark: '#e91e63', rgold: '#ffd600' }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #0b0612; color: #f8f5ff; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .ambient-bg { background-size: cover; background-position: center; filter: blur(55px) saturate(1.4) brightness(0.42); }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .cover-spin { animation: spinSlow 24s linear infinite; }
+    .cover-spin-paused { animation: spinSlow 24s linear infinite; animation-play-state: paused; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start md:items-center md:py-4">
+  <div id="app-shell" class="relative w-full max-w-md min-h-screen md:h-[92vh] md:rounded-[34px] bg-rbg overflow-hidden flex flex-col shadow-2xl border border-white/10">
+    <div id="ambient-bg" class="ambient-bg absolute inset-0 pointer-events-none z-0 scale-125 opacity-90"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#1a0b2e]/75 via-[#120a1c]/80 to-[#0e0716]/95 pointer-events-none z-0"></div>
+
+    <header class="relative z-20 flex items-center justify-between px-4 pt-4 pb-3 border-b border-white/5 bg-[#120a1c]/50 backdrop-blur-md">
+      <div class="flex items-center gap-2">
+        <img id="header-logo-img" src="logo.png" alt="Logo R Urbana" class="w-7 h-7 rounded-full object-cover">
+        <span class="font-black italic text-base">R <span class="text-rgold">URBANA</span></span>
+      </div>
+      <span class="text-[10px] font-bold tracking-widest text-white/70 uppercase">El sonido de la calle</span>
+    </header>
+
+    <main class="relative z-10 flex-1 overflow-y-auto pb-24 px-4 pt-3">
+      <section id="view-live" class="tab-view flex flex-col items-center">
+        <div id="live-cover-wrap" class="relative w-[78%] max-w-[290px] aspect-square mt-2 rounded-full overflow-hidden shadow-2xl border-2 border-white/15 bg-rcard cover-spin-paused">
+          <img id="live-cover" src="logo.png" alt="Portada" class="w-full h-full object-cover">
+        </div>
+        <div class="mt-5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rgold text-[#120a1c] text-[11px] font-black">AHORA SUENA</div>
+        <h1 id="live-title" class="mt-3 text-2xl font-black text-center uppercase px-2">R URBANA</h1>
+        <p id="live-artist" class="mt-1 text-sm font-semibold text-white/70 text-center uppercase">En directo</p>
+
+        <div class="mt-6 flex items-center gap-4">
+          <button id="btn-play" class="w-16 h-16 rounded-full bg-gradient-to-br from-rpink to-rpinkDark text-white font-black text-lg flex items-center justify-center">▶</button>
+        </div>
+        <div class="mt-4 w-full flex items-center gap-3 px-2">
+          <input id="volume-slider" type="range" min="0" max="100" value="75" class="flex-1">
+          <span id="volume-label" class="text-xs font-bold w-9 text-right">75%</span>
+        </div>
+        <p id="stream-status-text" class="mt-4 text-xs text-white/70">R Urbana · Listo para reproducir</p>
+      </section>
+
+      <section id="view-recent" class="tab-view hidden">
+        <h2 class="text-xl font-black mb-3">Sonaron recientes</h2>
+        <div id="recent-list" class="space-y-2.5"></div>
+      </section>
+
+      <section id="view-requests" class="tab-view hidden">
+        <div class="grid grid-cols-2 gap-2.5 mb-3">
+          <div class="p-3 rounded-2xl bg-rcard border border-white/10">
+            <div id="lib-total-count" class="text-sm font-black">0</div>
+            <div class="text-[10px] text-white/60">Canciones en biblioteca</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-rcard border border-white/10">
+            <div id="req-quota-count" class="text-sm font-black">3/3</div>
+            <div class="text-[10px] text-white/60">Solicitudes restantes</div>
+          </div>
+        </div>
+        <input id="lib-search" type="text" placeholder="Buscar canción o artista..." oninput="renderLibrary()" class="w-full px-4 py-2.5 rounded-2xl bg-rcard border border-white/10 text-sm mb-3">
+        <div id="library-list" class="space-y-2.5"></div>
+        <p id="lib-count-text" class="text-[11px] text-white/55 mt-3 text-center"></p>
+      </section>
+    </main>
+
+    <nav class="relative z-30 border-t border-white/10 bg-[#160c23]/95 px-2 py-2 flex justify-around">
+      <button onclick="switchTab('live')" class="flex-1 py-1.5 rounded-2xl text-xs font-bold text-white bg-rpink/20">En vivo</button>
+      <button onclick="switchTab('recent')" class="flex-1 py-1.5 rounded-2xl text-xs font-bold text-white/70">Recientes</button>
+      <button onclick="switchTab('requests')" class="flex-1 py-1.5 rounded-2xl text-xs font-bold text-white/70">Solicitudes</button>
+    </nav>
+
+    <div id="toast" class="pointer-events-none opacity-0 transition-opacity fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-rgold text-[#120a1c] text-xs font-black"></div>
+    <audio id="radio-audio" preload="none"></audio>
+  </div>
+
+  <script>
+    const DEFAULT_STREAM_URL = "https://cloudstream2036.conectarhosting.com/8106/stream";
+    const FALLBACK_COVER = "logo.png";
+    let nowPlaying = { title: 'R URBANA', artist: 'En directo', cover: FALLBACK_COVER };
+    let recentTracks = [];
+    let songLibrary = [];
+    let requestsQuota = 3;
+    let isPlaying = false;
+
+    function getFallbackCover() { return FALLBACK_COVER; }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(t._id);
+      t._id = setTimeout(() => t.classList.add('opacity-0'), 2400);
+    }
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + tab).classList.remove('hidden');
+      if (tab === 'recent') renderRecent();
+      if (tab === 'requests') renderLibrary();
+    }
+    function renderLive() {
+      document.getElementById('live-title').textContent = nowPlaying.title;
+      document.getElementById('live-artist').textContent = nowPlaying.artist;
+      const cover = nowPlaying.cover || FALLBACK_COVER;
+      document.getElementById('live-cover').src = cover;
+      document.getElementById('ambient-bg').style.backgroundImage = `url('${cover}')`;
+    }
+    function renderRecent() {
+      const list = document.getElementById('recent-list');
+      list.innerHTML = recentTracks.length ? recentTracks.map(t => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-rcard border border-white/10">
+          <img src="${t.cover || FALLBACK_COVER}" onerror="this.src=FALLBACK_COVER" class="w-12 h-12 rounded-xl object-cover">
+          <div class="min-w-0 flex-1">
+            <div class="font-extrabold text-xs uppercase truncate">${t.title}</div>
+            <div class="text-[11px] text-white/60 truncate">${t.artist}</div>
+          </div>
+        </div>
+      `).join('') : '<div class="p-4 text-center text-xs text-white/60">Sin recientes aún.</div>';
+    }
+    function renderLibrary() {
+      const q = (document.getElementById('lib-search')?.value || '').toLowerCase();
+      const filtered = songLibrary.filter(s => s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q));
+      document.getElementById('req-quota-count').textContent = `${requestsQuota}/3`;
+      document.getElementById('lib-count-text').textContent = `${filtered.length} mostradas`;
+      document.getElementById('library-list').innerHTML = filtered.slice(0, 60).map(s => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-rcard border border-white/10">
+          <div class="flex-1 min-w-0">
+            <div class="font-extrabold text-xs uppercase truncate">${s.title}</div>
+            <div class="text-[11px] text-white/60 truncate">${s.artist}</div>
+          </div>
+          <button onclick="requestSong('${s.id}')" class="w-9 h-9 rounded-xl bg-rpink text-white font-black">+</button>
+        </div>
+      `).join('');
+    }
+    async function requestSong(id) {
+      if (requestsQuota <= 0) return showToast('Límite de 3 solicitudes alcanzado');
+      const song = songLibrary.find(s => String(s.id) === String(id));
+      if (!song || !window.fbSaveRequest) return;
+      await window.fbSaveRequest(song);
+      requestsQuota--;
+      renderLibrary();
+      showToast(`Solicitada: ${song.title}`);
+    }
+
+    const audio = document.getElementById('radio-audio');
+    document.getElementById('btn-play').addEventListener('click', () => {
+      const wrap = document.getElementById('live-cover-wrap');
+      const btn = document.getElementById('btn-play');
+      if (!isPlaying) {
+        audio.src = DEFAULT_STREAM_URL;
+        audio.volume = document.getElementById('volume-slider').value / 100;
+        audio.play().catch(() => {});
+        isPlaying = true;
+        btn.textContent = '❚❚';
+        wrap.classList.replace('cover-spin-paused', 'cover-spin');
+        document.getElementById('stream-status-text').textContent = 'R Urbana · En directo';
+      } else {
+        audio.pause();
+        isPlaying = false;
+        btn.textContent = '▶';
+        wrap.classList.replace('cover-spin', 'cover-spin-paused');
+        document.getElementById('stream-status-text').textContent = 'R Urbana · En pausa';
+      }
+    });
+    document.getElementById('volume-slider').addEventListener('input', (e) => {
+      audio.volume = e.target.value / 100;
+      document.getElementById('volume-label').textContent = e.target.value + '%';
+    });
+    renderLive();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const db = getFirestore(initializeApp({
+      apiKey: "AIzaSyAlvcS3xfbFJcAOvDj_xEyHhcrHO41eW34",
+      authDomain: "r-urbana.firebaseapp.com",
+      projectId: "r-urbana",
+      storageBucket: "r-urbana.firebasestorage.app",
+      messagingSenderId: "567650016696",
+      appId: "1:567650016696:web:4e65ac1b746ad9f27ec34d"
+    }));
+
+    onSnapshot(doc(db, 'now_playing', 'current'), (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+      nowPlaying = { title: d.title || 'R URBANA', artist: d.artist || 'En directo', cover: d.artwork || FALLBACK_COVER };
+      renderLive();
+    });
+
+    onSnapshot(query(collection(db, 'recientes'), orderBy('playedAt', 'desc'), limit(12)), (snap) => {
+      recentTracks = snap.docs.map(d => ({
+        title: d.data().title || 'Sin título',
+        artist: d.data().artist || 'R Urbana',
+        cover: d.data().artwork || FALLBACK_COVER
+      }));
+      renderRecent();
+    });
+
+    (async () => {
+      const snap = await getDocs(query(collection(db, 'biblioteca'), limit(200)));
+      if (!snap.empty) {
+        songLibrary = snap.docs.map((d, i) => ({
+          id: d.id || i,
+          title: d.data().title || d.data().filename || 'Pista',
+          artist: d.data().artist || 'R Urbana',
+          filename: d.data().filename || ''
+        }));
+        document.getElementById('lib-total-count').textContent = '13.991+';
+        renderLibrary();
+      }
+    })();
+
+    window.fbSaveRequest = (song) => setDoc(doc(collection(db, 'solicitudes'), String(Date.now())), {
+      title: song.title,
+      artist: song.artist,
+      filename: song.filename || '',
+      user: 'Oyente R Urbana',
+      status: 'pending',
+      createdAt: new Date()
+    });
+  </script>
+</body>
+</html>

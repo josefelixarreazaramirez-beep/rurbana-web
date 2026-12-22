@@ -716,7 +716,8 @@
     }));
 
     const artworkCache = new Map();
-    const GENERIC_ONLY = ['en directo', 'cuña', 'promo', 'jingle', 'planet media'];
+    const CACHE_TTL_MS = 1000 * 60 * 60 * 6;
+    const GENERIC_ONLY = ['en directo', 'cuña', 'promo', 'jingle', 'planet media', 'r urbana'];
     let lastArtworkKey = '';
     const watchedReqUnsubs = new Map();
 
@@ -726,6 +727,10 @@
         .replace(/[^a-z0-9]+/g, '_')
         .replace(/^_|_$/g, '')
         .slice(0, 80) || 'pista';
+    }
+
+    function stripAccents(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     }
 
     function fetchJsonp(url, timeoutMs = 4500) {
@@ -752,76 +757,103 @@
       });
     }
 
+    async function searchItunes(term, entity = 'song', country = '') {
+      const countryParam = country ? `&country=${country}` : '';
+      const res = await fetch(
+        `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=${entity}&limit=5${countryParam}`
+      );
+      const data = await res.json();
+      const hit = data?.results?.find(r => r.artworkUrl100 || r.artworkUrl60);
+      const raw = hit?.artworkUrl100 || hit?.artworkUrl60;
+      return raw ? raw.replace(/\/\d+x\d+bb/, '/600x600bb') : null;
+    }
+
+    async function searchDeezer(term) {
+      const data = await fetchJsonp(
+        `https://api.deezer.com/search?q=${encodeURIComponent(term)}&limit=5&output=jsonp`
+      );
+      const hit = data?.data?.find(r => r?.album?.cover_xl || r?.album?.cover_big || r?.album?.cover_medium);
+      return hit?.album?.cover_xl || hit?.album?.cover_big || hit?.album?.cover_medium || null;
+    }
+
     async function resolveArtwork(title, artist, artworkFromDb) {
       const dbArt = (artworkFromDb || '').trim();
       if (dbArt && dbArt.startsWith('http') && !dbArt.includes('logo.png') && !dbArt.includes('icon-')) {
         return dbArt;
       }
 
-      let cleanTitle = decodeEntities(title || '')
-        .replace(/\(.*?\)|\[.*?\]/g, ' ')
-        .replace(/#[\wáéíóúñ]+/gi, ' ')
-        .replace(/\b(prod\.?|by|official\s*video|video\s*oficial|lyric\s*video|audio|feat\.?|ft\.?)\b.*$/i, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
+      let rawTitle = decodeEntities(title || '').replace(/\.(mp3|wav|m4a|flac|ogg)$/i, '').trim();
+      let rawArtist = decodeEntities(artist || '').trim();
 
-      let cleanArtist = decodeEntities(artist || '')
-        .replace(/\b(feat\.?|ft\.?)\b.*$/i, ' ')
-        .replace(/&/g, ' ')
-        .replace(/\br\s*urbana\b/i, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      const splitMatch = cleanTitle.match(/^(.+?)\s*[-–—]\s*(.+)$/);
+      const splitMatch = rawTitle.match(/^(.+?)\s*[-–—|]\s*(.+)$/);
       if (splitMatch) {
-        if (!cleanArtist || cleanArtist.toLowerCase() === splitMatch[1].trim().toLowerCase()) {
-          cleanArtist = splitMatch[1].trim();
+        if (!rawArtist || GENERIC_ONLY.includes(rawArtist.toLowerCase())) {
+          rawArtist = splitMatch[1].trim();
         }
-        cleanTitle = splitMatch[2].trim();
+        rawTitle = splitMatch[2].trim();
       }
+
+      const cleanTitle = rawTitle
+        .replace(/#[\wáéíóúñ]+/gi, ' ')
+        .replace(/\b(official\s*video|video\s*oficial|lyric\s*video|audio\s*oficial|hq|hd)\b/gi, ' ')
+        .replace(/\(.*?\)|\[.*?\]/g, (m) => (/remix|version|acústic|live/i.test(m) ? '' : ' '))
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const cleanArtist = rawArtist
+        .replace(/\b(feat\.?|ft\.?|x)\b/gi, ' ')
+        .replace(/\br\s*urbana\b/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
 
       const combined = `${cleanTitle} ${cleanArtist}`.toLowerCase().trim();
       if (!cleanTitle || GENERIC_ONLY.some(g => combined === g)) return FALLBACK_COVER;
 
-      const cacheKey = `${cleanArtist.toLowerCase()}|${cleanTitle.toLowerCase()}`;
-      if (artworkCache.has(cacheKey)) {
-        const cached = artworkCache.get(cacheKey);
-        if (cached !== FALLBACK_COVER) return cached;
+      const cacheKey = `${stripAccents(cleanArtist.toLowerCase())}|${stripAccents(cleanTitle.toLowerCase())}`;
+      const cachedEntry = artworkCache.get(cacheKey);
+      if (cachedEntry && (Date.now() - cachedEntry.ts < CACHE_TTL_MS)) {
+        if (cachedEntry.url !== FALLBACK_COVER) return cachedEntry.url;
       }
 
-      const queries = [
+      const variants = [
         `${cleanArtist} ${cleanTitle}`.trim(),
-        cleanTitle
-      ].filter((v, i, arr) => v && arr.indexOf(v) === i);
+        stripAccents(`${cleanArtist} ${cleanTitle}`).trim(),
+        cleanTitle,
+        stripAccents(cleanTitle),
+        cleanArtist
+      ].filter((v, i, arr) => v && v.length >= 2 && arr.indexOf(v) === i);
 
-      for (const q of queries) {
+      for (const q of variants.slice(0, 4)) {
+        for (const country of ['ES', 'US', '']) {
+          try {
+            const url = await searchItunes(q, 'song', country);
+            if (url) {
+              artworkCache.set(cacheKey, { url, ts: Date.now() });
+              return url;
+            }
+          } catch (_) {}
+        }
+      }
+
+      for (const q of variants.slice(0, 4)) {
+        const url = await searchDeezer(q);
+        if (url) {
+          artworkCache.set(cacheKey, { url, ts: Date.now() });
+          return url;
+        }
+      }
+
+      for (const q of variants.slice(0, 2)) {
         try {
-          const res = await fetch(
-            `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&limit=3`
-          );
-          const data = await res.json();
-          const hit = data?.results?.find(r => r.artworkUrl100);
-          if (hit?.artworkUrl100) {
-            const resolved = hit.artworkUrl100.replace('100x100bb', '600x600bb');
-            artworkCache.set(cacheKey, resolved);
-            return resolved;
+          const url = await searchItunes(q, 'album', 'ES');
+          if (url) {
+            artworkCache.set(cacheKey, { url, ts: Date.now() });
+            return url;
           }
         } catch (_) {}
       }
 
-      for (const q of queries) {
-        const data = await fetchJsonp(
-          `https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=3&output=jsonp`
-        );
-        const hit = data?.data?.find(r => r?.album?.cover_xl || r?.album?.cover_big || r?.album?.cover_medium);
-        const resolved = hit?.album?.cover_xl || hit?.album?.cover_big || hit?.album?.cover_medium;
-        if (resolved) {
-          artworkCache.set(cacheKey, resolved);
-          return resolved;
-        }
-      }
-
-      artworkCache.set(cacheKey, FALLBACK_COVER);
+      artworkCache.set(cacheKey, { url: FALLBACK_COVER, ts: Date.now() });
       return FALLBACK_COVER;
     }
 

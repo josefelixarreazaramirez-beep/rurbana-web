@@ -49,7 +49,7 @@
     input[type="range"].volume-slider {
       -webkit-appearance: none;
       appearance: none;
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
       background: rgba(255,255,255,0.18);
       outline: none;
@@ -57,8 +57,8 @@
     input[type="range"].volume-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #ffffff;
       box-shadow: 0 2px 10px rgba(0,0,0,0.45);
@@ -66,8 +66,8 @@
       border: 2px solid #ffd600;
     }
     input[type="range"].volume-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #ffffff;
       box-shadow: 0 2px 10px rgba(0,0,0,0.45);
@@ -99,15 +99,8 @@
     .ambient-bg {
       background-size: cover;
       background-position: center;
-      filter: blur(55px) saturate(1.4) brightness(0.42);
+      filter: blur(55px) saturate(1.35) brightness(0.38);
     }
-
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .cover-spin { animation: spinSlow 24s linear infinite; }
-    .cover-spin-paused { animation: spinSlow 24s linear infinite; animation-play-state: paused; }
   </style>
 </head>
 <body class="min-h-screen flex justify-center items-start md:items-center md:py-4">
@@ -115,10 +108,10 @@
   <div id="app-shell" class="relative w-full max-w-md min-h-screen md:min-h-[820px] md:h-[92vh] md:rounded-[34px] bg-rbg overflow-hidden flex flex-col shadow-2xl border border-white/10">
 
     <div id="ambient-bg" class="ambient-bg absolute inset-0 pointer-events-none z-0 scale-125 opacity-90" style="background-image: url('./icon-512.png');"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-[#1a0b2e]/75 via-[#120a1c]/80 to-[#0e0716]/95 pointer-events-none z-0"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#1d0c33]/80 via-[#120a1c]/85 to-[#0d0615]/95 pointer-events-none z-0"></div>
 
     <!-- Top Header -->
-    <header class="relative z-20 flex items-center justify-between px-4 pt-4 pb-3 border-b border-white/5 bg-[#120a1c]/50 backdrop-blur-md">
+    <header class="relative z-20 flex items-center justify-between px-4 pt-4 pb-3 border-b border-white/5 bg-[#120a1c]/55 backdrop-blur-md">
       <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/40 border border-white/10 text-[11px] font-semibold">
         <span class="w-2 h-2 rounded-full bg-rgold live-dot"></span>
         <span id="listeners-count">LIVE</span>
@@ -149,20 +142,19 @@
 
       <!-- TAB 1: EN VIVO -->
       <section id="view-live" class="tab-view flex flex-col items-center">
-        <div id="live-cover-wrap" class="relative w-[78%] max-w-[290px] aspect-square mt-2 rounded-full overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)] border-2 border-white/15 bg-rcard cover-spin-paused transition-transform duration-500">
+        <div id="live-cover-wrap" class="relative w-[78%] max-w-[285px] aspect-square mt-2 rounded-[26px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)] border border-white/15 bg-rcard transition-transform duration-500">
           <img id="live-cover" src="./icon-512.png" alt="Portada de canción" class="w-full h-full object-cover transition-opacity duration-500">
-          <div class="absolute inset-0 m-auto w-9 h-9 rounded-full bg-[#120a1c]/85 border-2 border-white/25 pointer-events-none shadow-inner"></div>
           <div id="live-cover-loader" class="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center hidden">
             <div class="w-8 h-8 border-2 border-rgold border-t-transparent rounded-full animate-spin"></div>
           </div>
         </div>
 
-        <div class="mt-5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rgold text-[#120a1c] text-[11px] font-black tracking-wider shadow-lg shadow-rgold/20">
+        <div class="mt-4 inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-rgold text-[#120a1c] text-[11px] font-black tracking-wider shadow-lg shadow-rgold/20">
           <span class="w-2 h-2 rounded-full bg-rpinkDark live-dot"></span>
           AHORA SUENA
         </div>
 
-        <h1 id="live-title" class="mt-3 text-2xl font-black text-center tracking-tight uppercase leading-tight px-2">R URBANA</h1>
+        <h1 id="live-title" class="mt-2.5 text-2xl font-black text-center tracking-tight uppercase leading-tight px-2">R URBANA</h1>
         <p id="live-artist" class="mt-1 text-sm font-semibold text-white/70 text-center uppercase tracking-wide">En directo</p>
 
         <div class="mt-4 w-full flex flex-wrap items-center justify-center gap-2">
@@ -178,12 +170,12 @@
           <button onclick="reactEmoji('hands')" class="reaction-btn flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/10 text-xs font-bold transition">
             <span>🙌</span><span id="rx-hands">0</span>
           </button>
-          <button id="btn-vote-fanchart" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-rgold/15 hover:bg-rgold/25 border border-rgold/40 text-rgold text-xs font-bold active:scale-95 transition">
+          <button id="btn-vote-fanchart" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-rgold/20 border border-rgold/45 text-rgold text-xs font-extrabold active:scale-95 transition">
             <span>★ Votar en Fan Chart</span>
           </button>
         </div>
 
-        <button id="btn-like-song" class="mt-4 flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/5 hover:bg-rpink/15 border border-rpink/50 text-sm font-semibold active:scale-95 transition">
+        <button id="btn-like-song" class="mt-3.5 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white/5 hover:bg-rpink/15 border border-rpink/60 text-sm font-semibold active:scale-95 transition">
           <svg id="like-song-icon" class="w-4 h-4 text-rpink" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
           </svg>
@@ -191,13 +183,13 @@
           <span id="live-like-count" class="px-2 py-0.5 rounded-full bg-white/10 text-xs font-bold">0</span>
         </button>
 
-        <div class="mt-6 w-full flex items-center justify-center gap-6">
+        <div class="mt-5 w-full flex items-center justify-center gap-6">
           <button id="btn-play" class="w-[74px] h-[74px] rounded-full bg-gradient-to-br from-rpink to-rpinkDark text-white shadow-[0_10px_30px_rgba(255,42,133,0.45)] flex items-center justify-center active:scale-95 transition" aria-label="Reproducir o pausar">
             <svg id="icon-play" class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
             <svg id="icon-pause" class="hidden w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
           </button>
 
-          <button id="btn-timer" class="flex flex-col items-center justify-center px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 active:scale-95 transition">
+          <button id="btn-timer" class="flex flex-col items-center justify-center px-6 py-3 rounded-[22px] bg-white/10 hover:bg-white/15 border border-white/15 active:scale-95 transition">
             <svg class="w-5 h-5 text-white/90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
@@ -205,14 +197,14 @@
           </button>
         </div>
 
-        <div class="mt-6 w-full flex items-center gap-3 px-2">
-          <button id="btn-mute" class="text-white/70 hover:text-white transition" aria-label="Silenciar">
+        <div class="mt-5 w-full flex items-center gap-3 px-2">
+          <button id="btn-mute" class="text-white/75 hover:text-white transition" aria-label="Silenciar">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
             </svg>
           </button>
           <input id="volume-slider" type="range" min="0" max="100" value="75" class="volume-slider flex-1">
-          <span id="volume-label" class="text-xs font-bold text-white/80 w-9 text-right">75%</span>
+          <span id="volume-label" class="text-xs font-bold text-white/85 w-9 text-right">75%</span>
         </div>
 
         <div class="mt-5 flex items-center justify-center gap-3">
@@ -224,41 +216,94 @@
             <span class="eq-bar h-3 bg-rpink" style="animation-delay:0.35s"></span>
             <span class="eq-bar h-4 bg-rgold" style="animation-delay:0.5s"></span>
           </div>
-          <span id="stream-status-text" class="text-xs font-semibold text-white/70">R Urbana · Listo para reproducir</span>
+          <span id="stream-status-text" class="text-xs font-semibold text-white/75">R Urbana · Listo para reproducir</span>
         </div>
       </section>
 
       <!-- TAB 2: RECIENTES -->
       <section id="view-recent" class="tab-view hidden">
-        <div class="flex items-center justify-between mb-4 mt-1">
-          <h2 class="text-xl font-black tracking-tight">Sonaron recientes</h2>
-          <button onclick="renderRecent()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">↻</button>
+        <div class="flex items-center justify-between mb-3 mt-1">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-rpink/20 border border-rpink/40 flex items-center justify-center text-rpink text-sm font-black">↻</span>
+            <h2 class="text-xl font-black tracking-tight">Historial de canciones</h2>
+          </div>
+          <button type="button" onclick="recentPage = 1; renderRecent();" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Actualizar historial">↻</button>
         </div>
-        <div id="recent-list" class="space-y-3"></div>
+
+        <div class="relative mb-2.5">
+          <input id="recent-search" type="text" placeholder="Buscar canción o artista..." oninput="recentPage = 1; renderRecent();" class="w-full px-4 py-2.5 rounded-2xl bg-rcard/90 border border-white/15 text-sm placeholder:text-white/45 focus:outline-none focus:border-rpink">
+        </div>
+
+        <button id="btn-recent-24h" type="button" onclick="toggleRecent24h()" class="w-full mb-3 px-4 py-2.5 rounded-2xl bg-rcard/75 border border-white/10 text-left text-xs font-bold text-white/85 flex items-center justify-between active:scale-[0.99] transition">
+          <span id="recent-filter-label">▸ Filtros · Todo el historial</span>
+          <span id="recent-24h-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-white/70">24h OFF</span>
+        </button>
+
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div id="recent-summary-text" class="text-[11px] font-semibold text-white/65">0 reproducciones</div>
+          <div class="inline-flex rounded-full bg-black/45 p-1 border border-white/10">
+            <button id="tz-btn-es" type="button" onclick="setRecentTz('es')" class="px-3 py-1 rounded-full text-[11px] font-black bg-rgold text-[#120a1c] transition">España</button>
+            <button id="tz-btn-local" type="button" onclick="setRecentTz('local')" class="px-3 py-1 rounded-full text-[11px] font-bold text-white/75 transition">Hora local</button>
+          </div>
+        </div>
+
+        <div id="recent-date-header" class="mb-2.5 px-3.5 py-2 rounded-xl bg-rcard2/90 border border-white/10 text-xs font-extrabold text-white/90"></div>
+
+        <div id="recent-list" class="space-y-2.5"></div>
+
+        <div id="recent-pagination" class="mt-4 flex items-center justify-center gap-2">
+          <button id="btn-recent-prev" type="button" onclick="changeRecentPage(-1)" class="px-4 py-2 rounded-xl bg-rcard border border-white/15 text-xs font-bold disabled:opacity-35">Anterior</button>
+          <span id="recent-page-info" class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs font-extrabold text-white/90">Página 1 de 1</span>
+          <button id="btn-recent-next" type="button" onclick="changeRecentPage(1)" class="px-4 py-2 rounded-xl bg-rcard border border-white/15 text-xs font-bold disabled:opacity-35">Siguiente</button>
+        </div>
       </section>
 
       <!-- TAB 3: SOLICITUDES -->
       <section id="view-requests" class="tab-view hidden">
         <div class="flex items-center justify-between mb-3 mt-1">
-          <h2 class="text-xl font-black tracking-tight">Solicitudes musicales</h2>
-          <button onclick="reloadLibrary(); renderRequests();" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">↻</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5 mb-3">
-          <div class="p-3 rounded-2xl bg-rcard/90 border border-white/10">
-            <div id="lib-total-count" class="text-sm font-black text-white">0</div>
-            <div class="text-[10px] text-white/60">Canciones en la biblioteca</div>
+          <div class="flex items-center gap-2">
+            <span class="text-rpink text-lg font-black">♫</span>
+            <h2 class="text-xl font-black tracking-tight">Solicitudes musicales</h2>
           </div>
-          <div class="p-3 rounded-2xl bg-rcard/90 border border-white/10">
-            <div id="req-quota-count" class="text-sm font-black text-white">3/3</div>
-            <div class="text-[10px] text-white/60">Solicitudes restantes</div>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5 mb-3">
-          <button id="subtab-req-queue" onclick="switchRequestSubtab('queue')" class="py-2.5 px-3 rounded-full bg-white/10 border border-white/15 text-white font-bold text-sm">Recientes</button>
-          <button id="subtab-req-library" onclick="switchRequestSubtab('library')" class="py-2.5 px-3 rounded-full bg-rgold text-[#120a1c] font-extrabold text-sm">+ Solicitar canción</button>
+          <button type="button" onclick="reloadLibrary(); reqPage = 1; renderRequests();" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Actualizar solicitudes">↻</button>
         </div>
 
-        <div id="req-panel-library">
+        <div class="grid grid-cols-2 gap-2.5 mb-3">
+          <button id="subtab-req-queue" type="button" onclick="switchRequestSubtab('queue')" class="py-2.5 px-3 rounded-full bg-rgold text-[#120a1c] font-black text-sm transition">Recientes</button>
+          <button id="subtab-req-library" type="button" onclick="switchRequestSubtab('library')" class="py-2.5 px-3 rounded-full bg-rcard border border-white/15 text-white font-bold text-sm transition">+ Solicitar canción</button>
+        </div>
+
+        <div id="req-panel-queue">
+          <input id="req-search" type="text" placeholder="Buscar canción o artista..." oninput="reqPage = 1; renderRequests();" class="w-full px-4 py-2.5 rounded-2xl bg-rcard/90 border border-white/15 text-sm placeholder:text-white/45 mb-2.5 focus:outline-none focus:border-rpink">
+
+          <button id="btn-req-7d" type="button" onclick="toggleReq7d()" class="w-full mb-2.5 px-4 py-2.5 rounded-2xl bg-rcard/75 border border-white/10 text-left text-xs font-bold text-white/85 flex items-center justify-between active:scale-[0.99] transition">
+            <span id="req-filter-label">▸ Filtrar · Todo el historial</span>
+            <span id="req-7d-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-white/70">7d OFF</span>
+          </button>
+
+          <div id="req-summary-line" class="text-[11px] font-semibold text-white/65 mb-3">0 de 0 solicitudes · Hora España</div>
+
+          <div id="requests-list" class="space-y-3"></div>
+
+          <div id="req-pagination" class="mt-4 flex items-center justify-center gap-2">
+            <button id="btn-req-prev" type="button" onclick="changeReqPage(-1)" class="px-4 py-2 rounded-xl bg-rcard border border-white/15 text-xs font-bold disabled:opacity-35">Anterior</button>
+            <span id="req-page-info" class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs font-extrabold text-white/90">Página 1 de 1</span>
+            <button id="btn-req-next" type="button" onclick="changeReqPage(1)" class="px-4 py-2 rounded-xl bg-rcard border border-white/15 text-xs font-bold disabled:opacity-35">Siguiente</button>
+          </div>
+        </div>
+
+        <div id="req-panel-library" class="hidden">
+          <div class="grid grid-cols-2 gap-2.5 mb-3">
+            <div class="p-3 rounded-2xl bg-rcard/90 border border-white/10">
+              <div id="lib-total-count" class="text-sm font-black text-white">0</div>
+              <div class="text-[10px] text-white/60">Canciones en la biblioteca</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-rcard/90 border border-white/10">
+              <div id="req-quota-count" class="text-sm font-black text-white">3/3</div>
+              <div class="text-[10px] text-white/60">Solicitudes restantes</div>
+            </div>
+          </div>
+
           <form id="form-request-song" onsubmit="submitDirectRequest(event)" class="p-3.5 rounded-2xl bg-rcard border border-rgold/35 mb-3 space-y-2.5">
             <div class="text-xs font-black text-rgold uppercase tracking-wide">Escribir y solicitar canción</div>
             <input id="req-title-input" type="text" required placeholder="Nombre de la canción *" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm">
@@ -266,9 +311,7 @@
               <input id="req-artist-input" type="text" placeholder="Artista (opcional)" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs">
               <input id="req-user-input" type="text" placeholder="Tu nombre (opcional)" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs">
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-full bg-gradient-to-r from-rpink to-rpinkDark text-white font-black text-sm active:scale-95 transition">
-              Enviar solicitud
-            </button>
+            <button type="submit" class="w-full py-2.5 rounded-full bg-gradient-to-r from-rpink to-rpinkDark text-white font-black text-sm active:scale-95 transition">Enviar solicitud</button>
             <p id="req-live-status" class="text-[11px] text-rgold/90 text-center min-h-[16px]"></p>
           </form>
 
@@ -276,32 +319,58 @@
           <div id="library-list" class="space-y-2.5"></div>
           <p id="lib-count-text" class="text-[11px] text-white/55 mt-3 text-center"></p>
         </div>
-
-        <div id="req-panel-queue" class="hidden">
-          <input id="req-search" type="text" placeholder="Buscar en cola..." oninput="renderRequests()" class="w-full px-4 py-2.5 rounded-2xl bg-rcard border border-white/10 text-sm mb-3">
-          <p id="req-count-text" class="text-[11px] text-white/55 mb-3">0 solicitudes</p>
-          <div id="requests-list" class="space-y-3"></div>
-        </div>
       </section>
 
       <!-- TAB 4: COMUNIDAD -->
       <section id="view-community" class="tab-view hidden">
-        <div class="flex items-center justify-between mb-4 mt-1">
-          <h2 class="text-xl font-black tracking-tight">Comunidad</h2>
-          <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-extrabold text-rgold">★ <span id="community-avg">—</span></span>
+        <div class="flex items-center justify-between mb-3 mt-1">
+          <div class="flex items-center gap-2">
+            <span class="text-rpink text-lg font-black">💬</span>
+            <h2 class="text-xl font-black tracking-tight">Comunidad</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rcard border border-rgold/45 text-xs font-extrabold text-rgold">★ <span id="community-avg">—</span></span>
         </div>
-        <button onclick="openModal('modal-comment')" class="w-full mb-3 py-2.5 px-4 rounded-full bg-gradient-to-r from-rpink to-rpinkDark text-white font-extrabold text-sm">✎ Escribir mensaje</button>
+
+        <div class="grid grid-cols-2 gap-2.5 mb-3">
+          <button type="button" onclick="openModal('modal-comment')" class="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-rpink to-rpinkDark text-white font-extrabold text-sm shadow-lg shadow-rpink/25 active:scale-95 transition">✎ Escribir</button>
+          <button type="button" id="btn-com-filter" onclick="toggleCommunityFilter()" class="py-2.5 px-4 rounded-2xl bg-rcard border border-white/15 text-white font-bold text-sm active:scale-95 transition">▽ Filtrar</button>
+        </div>
+
+        <div class="flex items-center justify-between mb-3">
+          <span id="community-count-text" class="text-xs font-semibold text-white/65">0 comentarios</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">Actualizado</span>
+        </div>
+
         <div id="community-list" class="space-y-3"></div>
       </section>
 
       <!-- TAB 5: TOP 10 -->
       <section id="view-top10" class="tab-view hidden">
-        <div class="flex items-center justify-between mb-1 mt-1">
-          <h2 class="text-xl font-black tracking-tight">R Urbana Chart</h2>
-          <button onclick="renderTop10()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">↻</button>
+        <div class="flex items-center justify-between mt-1">
+          <div class="flex items-center gap-2">
+            <span class="text-rpink text-lg font-black">🏆</span>
+            <h2 class="text-xl font-black tracking-tight">R Urbana Chart</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="renderTop10()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs transition" aria-label="Actualizar Chart">↻</button>
+            <div class="text-right leading-tight">
+              <div class="text-[10px] font-bold text-emerald-300">● En vivo</div>
+              <div id="top10-clock-es" class="text-[10px] font-extrabold text-white/75 tabular-nums"></div>
+            </div>
+          </div>
         </div>
-        <p class="text-xs text-white/60 mb-3">Las 10 más votadas por los oyentes</p>
+        <p class="text-xs text-white/65 mt-0.5 mb-2.5">Las 10 más votadas por los oyentes</p>
+
+        <div class="inline-flex items-center px-3 py-1 rounded-full bg-rcard border border-white/10 text-[11px] font-semibold text-white/80 mb-3">
+          Votos acumulados · Hora España
+        </div>
+
         <div id="top10-podium" class="grid grid-cols-3 gap-2 items-end mb-4"></div>
+
+        <div class="flex items-center justify-between text-[11px] font-bold text-white/55 px-1 mb-2">
+          <span>Puesto · Canción / artista</span>
+          <span>Votos</span>
+        </div>
         <div id="top10-list" class="space-y-2.5"></div>
       </section>
     </main>
@@ -312,7 +381,7 @@
       <button onclick="switchTab('recent')" data-tab="recent" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-white/60">🕒<span class="text-[10px] font-bold mt-0.5">Recientes</span></button>
       <button onclick="switchTab('requests')" data-tab="requests" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-white/60">🎵<span class="text-[10px] font-bold mt-0.5">Solicitudes</span></button>
       <button onclick="switchTab('community')" data-tab="community" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-white/60">💬<span class="text-[10px] font-bold mt-0.5">Comunidad</span></button>
-      <button onclick="switchTab('top10')" data-tab="top10" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-white/60">✨<span class="text-[10px] font-bold mt-0.5">Top 10</span></button>
+      <button onclick="switchTab('top10')" data-tab="top10" class="nav-btn flex-1 flex flex-col items-center py-1.5 rounded-2xl text-white/60">🏆<span class="text-[10px] font-bold mt-0.5">Top 10</span></button>
     </nav>
 
     <!-- Modals -->
@@ -337,6 +406,31 @@
           <button onclick="setSleepTimer(60)" class="py-2 rounded-xl bg-white/10 text-sm font-bold">60 min</button>
         </div>
         <button onclick="setSleepTimer(0)" class="w-full py-2 rounded-xl bg-black/40 text-xs font-bold">Desactivar</button>
+      </div>
+    </div>
+
+    <div id="modal-req-detail" class="app-modal hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-3xl bg-rcard border border-white/15 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-black text-base">Detalle de solicitud</h3>
+          <button type="button" onclick="closeModal('modal-req-detail')">✕</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <img id="req-detail-cover" src="./icon-512.png" class="w-16 h-16 rounded-2xl object-cover border border-white/10">
+          <div class="min-w-0">
+            <div id="req-detail-title" class="font-black text-sm uppercase truncate"></div>
+            <div id="req-detail-artist" class="text-xs text-white/65 truncate"></div>
+          </div>
+        </div>
+        <div class="text-xs space-y-1 bg-black/30 rounded-2xl p-3 border border-white/10">
+          <div><span class="text-white/55">Estado:</span> <span id="req-detail-status" class="font-bold text-rgold"></span></div>
+          <div><span class="text-white/55">Solicitada por:</span> <span id="req-detail-user" class="font-bold"></span></div>
+          <div><span class="text-white/55">Hora (España):</span> <span id="req-detail-time" class="font-bold"></span></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="req-detail-vote" type="button" class="py-2.5 rounded-full bg-white/10 border border-white/15 text-xs font-black text-rgold">★ Votar Chart</button>
+          <button id="req-detail-reorder" type="button" class="py-2.5 rounded-full bg-rpink text-xs font-black text-white">Pedir de nuevo</button>
+        </div>
       </div>
     </div>
 
@@ -368,6 +462,77 @@
     const streamUrl = DEFAULT_STREAM_URL;
     let isPlaying = false;
     let sleepTimerId = null;
+
+    let recentTzMode = 'es';
+    let recentOnly24h = false;
+    let recentPage = 1;
+    const RECENT_PER_PAGE = 6;
+
+    let reqOnly7d = false;
+    let reqPage = 1;
+    const REQ_PER_PAGE = 4;
+
+    let communityOnly5Stars = false;
+    const likedComments = new Set();
+
+    function parsePlayedAt(val) {
+      if (!val) return null;
+      if (typeof val.toDate === 'function') return val.toDate();
+      if (typeof val.seconds === 'number') return new Date(val.seconds * 1000);
+      const d = new Date(val);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function getRecentTimeZone() {
+      return recentTzMode === 'es'
+        ? 'Europe/Madrid'
+        : (Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Madrid');
+    }
+
+    function formatTimeInZone(date, timeZone) {
+      if (!date) return '--:--';
+      return new Intl.DateTimeFormat('es-ES', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(date);
+    }
+
+    function formatDateHeaderInZone(date, timeZone) {
+      const ref = date || new Date();
+      const formatted = new Intl.DateTimeFormat('es-ES', {
+        timeZone,
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(ref);
+      const cap = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      return `Hoy · ${cap}`;
+    }
+
+    function formatCommentDateEs(date) {
+      if (!date) return 'Reciente';
+      const dStr = new Intl.DateTimeFormat('es-ES', {
+        timeZone: 'Europe/Madrid',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      }).format(date);
+      const tStr = new Intl.DateTimeFormat('es-ES', {
+        timeZone: 'Europe/Madrid',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(date);
+      return `${dStr} · ${tStr}`;
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'O').trim().split(/\s+/);
+      return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'O';
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -407,6 +572,108 @@
       const isLib = mode === 'library';
       document.getElementById('req-panel-library').classList.toggle('hidden', !isLib);
       document.getElementById('req-panel-queue').classList.toggle('hidden', isLib);
+
+      const qBtn = document.getElementById('subtab-req-queue');
+      const lBtn = document.getElementById('subtab-req-library');
+      qBtn.className = !isLib
+        ? 'py-2.5 px-3 rounded-full bg-rgold text-[#120a1c] font-black text-sm transition'
+        : 'py-2.5 px-3 rounded-full bg-rcard border border-white/15 text-white font-bold text-sm transition';
+      lBtn.className = isLib
+        ? 'py-2.5 px-3 rounded-full bg-rgold text-[#120a1c] font-black text-sm transition'
+        : 'py-2.5 px-3 rounded-full bg-rcard border border-white/15 text-white font-bold text-sm transition';
+    }
+
+    function setRecentTz(mode) {
+      recentTzMode = mode;
+      const esBtn = document.getElementById('tz-btn-es');
+      const locBtn = document.getElementById('tz-btn-local');
+      if (mode === 'es') {
+        esBtn.className = 'px-3 py-1 rounded-full text-[11px] font-black bg-rgold text-[#120a1c] transition';
+        locBtn.className = 'px-3 py-1 rounded-full text-[11px] font-bold text-white/75 transition';
+      } else {
+        locBtn.className = 'px-3 py-1 rounded-full text-[11px] font-black bg-rgold text-[#120a1c] transition';
+        esBtn.className = 'px-3 py-1 rounded-full text-[11px] font-bold text-white/75 transition';
+      }
+      renderRecent();
+    }
+
+    function toggleRecent24h() {
+      recentOnly24h = !recentOnly24h;
+      recentPage = 1;
+      const label = document.getElementById('recent-filter-label');
+      const badge = document.getElementById('recent-24h-badge');
+      if (recentOnly24h) {
+        label.textContent = '▾ Filtros · Últimas 24 horas';
+        badge.textContent = '24h ON';
+        badge.className = 'px-2 py-0.5 rounded-full bg-rgold text-[#120a1c] text-[10px] font-black';
+      } else {
+        label.textContent = '▸ Filtros · Todo el historial';
+        badge.textContent = '24h OFF';
+        badge.className = 'px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-white/70';
+      }
+      renderRecent();
+    }
+
+    function changeRecentPage(delta) {
+      recentPage = Math.max(1, recentPage + delta);
+      renderRecent();
+    }
+
+    function toggleReq7d() {
+      reqOnly7d = !reqOnly7d;
+      reqPage = 1;
+      const label = document.getElementById('req-filter-label');
+      const badge = document.getElementById('req-7d-badge');
+      if (reqOnly7d) {
+        label.textContent = '▾ Filtrar · Últimos 7 días';
+        badge.textContent = '7d ON';
+        badge.className = 'px-2 py-0.5 rounded-full bg-rgold text-[#120a1c] text-[10px] font-black';
+      } else {
+        label.textContent = '▸ Filtrar · Todo el historial';
+        badge.textContent = '7d OFF';
+        badge.className = 'px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-white/70';
+      }
+      renderRequests();
+    }
+
+    function changeReqPage(delta) {
+      reqPage = Math.max(1, reqPage + delta);
+      renderRequests();
+    }
+
+    function toggleCommunityFilter() {
+      communityOnly5Stars = !communityOnly5Stars;
+      const btn = document.getElementById('btn-com-filter');
+      if (communityOnly5Stars) {
+        btn.textContent = '★ Solo 5/5';
+        btn.className = 'py-2.5 px-4 rounded-2xl bg-rgold/20 border border-rgold text-rgold font-extrabold text-sm active:scale-95 transition';
+      } else {
+        btn.textContent = '▽ Filtrar';
+        btn.className = 'py-2.5 px-4 rounded-2xl bg-rcard border border-white/15 text-white font-bold text-sm active:scale-95 transition';
+      }
+      renderCommunity();
+    }
+
+    function toggleCommentLike(id) {
+      if (likedComments.has(id)) likedComments.delete(id);
+      else likedComments.add(id);
+      renderCommunity();
+    }
+
+    async function voteRecentTrack(encodedTitle, encodedArtist, encodedCover) {
+      const track = {
+        title: decodeURIComponent(encodedTitle),
+        artist: decodeURIComponent(encodedArtist),
+        cover: decodeURIComponent(encodedCover) || FALLBACK_COVER
+      };
+      if (!window.fbVoteTop10) return showToast('Firebase aún cargando...');
+      try {
+        await window.fbVoteTop10(track);
+        showToast(`★ Votada en Chart: ${decodeEntities(track.title)}`);
+      } catch (e) {
+        console.error(e);
+        showToast('No se pudo votar');
+      }
     }
 
     const coverImg = document.getElementById('live-cover');
@@ -463,9 +730,56 @@
     });
 
     function renderRecent() {
-      document.getElementById('recent-list').innerHTML = recentTracks.length
-        ? recentTracks.map(t => `<div class="flex items-center gap-3 p-3 rounded-2xl bg-rcard border border-white/10"><img src="${t.cover || FALLBACK_COVER}" onerror="this.src=FALLBACK_COVER" class="w-12 h-12 rounded-xl object-cover"><div class="min-w-0 flex-1"><div class="font-extrabold text-xs uppercase truncate">${decodeEntities(t.title)}</div><div class="text-[11px] text-white/60 truncate">${decodeEntities(t.artist)}</div></div></div>`).join('')
-        : '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard">Sin recientes aún.</div>';
+      const tz = getRecentTimeZone();
+      const q = (document.getElementById('recent-search')?.value || '').trim().toLowerCase();
+      const cutoff24h = Date.now() - (24 * 60 * 60 * 1000);
+
+      const filtered = recentTracks.filter(t => {
+        const title = decodeEntities(t.title || '').toLowerCase();
+        const artist = decodeEntities(t.artist || '').toLowerCase();
+        const matchesQuery = !q || title.includes(q) || artist.includes(q);
+        const matches24h = !recentOnly24h || (t.playedAtDate && t.playedAtDate.getTime() >= cutoff24h);
+        return matchesQuery && matches24h;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / RECENT_PER_PAGE));
+      if (recentPage > totalPages) recentPage = totalPages;
+
+      const start = (recentPage - 1) * RECENT_PER_PAGE;
+      const pageItems = filtered.slice(start, start + RECENT_PER_PAGE);
+
+      document.getElementById('recent-summary-text').textContent =
+        `${pageItems.length} de ${filtered.length} filtradas (${recentTracks.length} en historial)`;
+
+      const refDate = filtered[0]?.playedAtDate || recentTracks[0]?.playedAtDate || new Date();
+      document.getElementById('recent-date-header').textContent = formatDateHeaderInZone(refDate, tz);
+
+      const listEl = document.getElementById('recent-list');
+      if (!pageItems.length) {
+        listEl.innerHTML = '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard border border-white/10">No hay canciones que coincidan con el filtro.</div>';
+      } else {
+        listEl.innerHTML = pageItems.map(t => {
+          const title = decodeEntities(t.title || 'Sin título');
+          const artist = decodeEntities(t.artist || 'R Urbana');
+          const cover = t.cover || FALLBACK_COVER;
+          const timeStr = formatTimeInZone(t.playedAtDate, tz);
+          return `
+            <div class="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-rcard/90 border border-white/10 border-l-4 border-l-rpink">
+              <div class="w-11 text-xs font-black text-white/75 tabular-nums shrink-0">${timeStr}</div>
+              <img src="${cover}" onerror="this.src=FALLBACK_COVER" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-white/10">
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-xs uppercase truncate text-white">${title}</div>
+                <div class="text-[11px] font-semibold text-white/65 uppercase truncate">${artist}</div>
+              </div>
+              <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-rgold/20 border border-white/15 text-xs font-black text-rgold shrink-0 active:scale-95 transition" title="Votar en R Urbana Chart">★</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('recent-page-info').textContent = `Página ${recentPage} de ${totalPages}`;
+      document.getElementById('btn-recent-prev').disabled = recentPage <= 1;
+      document.getElementById('btn-recent-next').disabled = recentPage >= totalPages;
     }
 
     function renderLibrary() {
@@ -544,39 +858,146 @@
       }
     }
 
+    function openRequestDetail(idx) {
+      const r = window._filteredRequests?.[idx];
+      if (!r) return;
+      const dt = parsePlayedAt(r.createdAt);
+      const timeEs = dt
+        ? new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(dt)
+        : 'Reciente';
+      const title = decodeEntities(r.title || 'Sin título');
+      const artist = decodeEntities(r.artist || 'R Urbana');
+      const cover = r.artwork || r.cover || FALLBACK_COVER;
+
+      document.getElementById('req-detail-cover').src = cover;
+      document.getElementById('req-detail-title').textContent = title;
+      document.getElementById('req-detail-artist').textContent = artist;
+      document.getElementById('req-detail-status').textContent =
+        r.status === 'queued' ? `En cola (pos ${r.queuedPos ?? 'próxima'})` : (r.status === 'error' ? 'No encontrada' : 'Pendiente');
+      document.getElementById('req-detail-user').textContent = decodeEntities(r.user || 'Oyente R Urbana');
+      document.getElementById('req-detail-time').textContent = timeEs;
+
+      document.getElementById('req-detail-vote').onclick = () => voteRecentTrack(encodeURIComponent(title), encodeURIComponent(artist), encodeURIComponent(cover));
+      document.getElementById('req-detail-reorder').onclick = async () => {
+        closeModal('modal-req-detail');
+        await sendRequestToFirestore({ title, artist, filename: r.filename || '', user: 'Oyente R Urbana' });
+      };
+      openModal('modal-req-detail');
+    }
+
     function renderRequests() {
-      const q = (document.getElementById('req-search')?.value || '').toLowerCase();
-      const list = requests.filter(r =>
-        decodeEntities(r.title).toLowerCase().includes(q) ||
-        decodeEntities(r.artist).toLowerCase().includes(q)
-      );
-      document.getElementById('req-count-text').textContent = `${list.length} solicitudes`;
-      document.getElementById('requests-list').innerHTML = list.length
-        ? list.map(r => {
-            const st = r.status === 'queued'
-              ? `En cola (pos ${r.queuedPos ?? 'próxima'})`
-              : r.status === 'error'
-                ? 'No encontrada'
-                : 'Pendiente';
-            const badgeColor = r.status === 'queued'
-              ? 'text-rgold'
-              : r.status === 'error'
-                ? 'text-rpink'
-                : 'text-white/60';
-            return `<div class="p-3 rounded-2xl bg-rcard border border-white/10 flex items-center justify-between gap-2 text-xs">
-              <div class="min-w-0 flex-1 font-bold truncate">${decodeEntities(r.title)}${r.artist ? ' — ' + decodeEntities(r.artist) : ''}</div>
-              <span class="font-black ${badgeColor} shrink-0">${st}</span>
-            </div>`;
-          }).join('')
-        : '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard">Sin solicitudes aún.</div>';
+      const q = (document.getElementById('req-search')?.value || '').trim().toLowerCase();
+      const cutoff7d = Date.now() - (7 * 24 * 60 * 60 * 1000);
+
+      const filtered = requests.filter(r => {
+        const title = decodeEntities(r.title || '').toLowerCase();
+        const artist = decodeEntities(r.artist || '').toLowerCase();
+        const matchesQuery = !q || title.includes(q) || artist.includes(q);
+        const dt = parsePlayedAt(r.createdAt);
+        const matches7d = !reqOnly7d || (dt && dt.getTime() >= cutoff7d);
+        return matchesQuery && matches7d;
+      });
+
+      window._filteredRequests = filtered;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / REQ_PER_PAGE));
+      if (reqPage > totalPages) reqPage = totalPages;
+      const start = (reqPage - 1) * REQ_PER_PAGE;
+      const pageItems = filtered.slice(start, start + REQ_PER_PAGE);
+
+      document.getElementById('req-summary-line').textContent =
+        `${pageItems.length} de ${filtered.length} solicitudes · Hora España`;
+
+      const listEl = document.getElementById('requests-list');
+      if (!pageItems.length) {
+        listEl.innerHTML = '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard border border-white/10">Sin solicitudes aún.</div>';
+      } else {
+        listEl.innerHTML = pageItems.map((r, i) => {
+          const globalIdx = start + i;
+          const title = decodeEntities(r.title || 'Sin título');
+          const artist = decodeEntities(r.artist || 'R Urbana');
+          const cover = r.artwork || r.cover || FALLBACK_COVER;
+          const st = r.status === 'queued'
+            ? `En cola #${r.queuedPos ?? ''}`
+            : r.status === 'error'
+              ? 'No encontrada'
+              : 'Pendiente';
+          const pillClass = r.status === 'queued'
+            ? 'bg-rgold/15 text-rgold border-rgold/40'
+            : r.status === 'error'
+              ? 'bg-rpink/15 text-rpink border-rpink/40'
+              : 'bg-white/10 text-rgold border-white/15';
+
+          return `
+            <div class="p-3.5 rounded-2xl bg-rcard/95 border border-white/10 border-l-4 border-l-rpink space-y-3">
+              <div class="flex items-center gap-3">
+                <img src="${cover}" onerror="this.src=FALLBACK_COVER" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-white/10">
+                <div class="min-w-0 flex-1">
+                  <div class="font-black text-xs uppercase leading-snug text-white line-clamp-2">${title}</div>
+                  <div class="text-[11px] font-semibold text-white/65 uppercase truncate mt-0.5">${artist}</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-full border text-[11px] font-extrabold ${pillClass}">🕒 ${st}</span>
+                  <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="w-7 h-7 rounded-full bg-white/10 hover:bg-rgold/20 text-rgold text-xs font-black active:scale-95 transition" title="Votar en R Urbana Chart">★</button>
+                </div>
+                <button type="button" onclick="openRequestDetail(${globalIdx})" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-bold text-white/90 transition">Ver detalles &gt;</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('req-page-info').textContent = `Página ${reqPage} de ${totalPages}`;
+      document.getElementById('btn-req-prev').disabled = reqPage <= 1;
+      document.getElementById('btn-req-next').disabled = reqPage >= totalPages;
     }
 
     function renderCommunity() {
-      const avg = community.length ? (community.reduce((a, b) => a + (b.rating || 5), 0) / community.length).toFixed(1) : '—';
+      const avg = community.length
+        ? (community.reduce((a, b) => a + (Number(b.rating) || 5), 0) / community.length).toFixed(1)
+        : '—';
       document.getElementById('community-avg').textContent = avg;
-      document.getElementById('community-list').innerHTML = community.length
-        ? community.map(c => `<div class="p-4 rounded-2xl bg-rcard border border-white/10"><div class="text-xs font-black text-rpink">${decodeEntities(c.name || 'Oyente')}</div><p class="text-sm mt-1">${decodeEntities(c.text || '')}</p></div>`).join('')
-        : '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard">Sin mensajes aún.</div>';
+
+      const list = communityOnly5Stars
+        ? community.filter(c => (Number(c.rating) || 5) >= 5)
+        : community;
+
+      document.getElementById('community-count-text').textContent =
+        `${list.length} de ${community.length} comentarios`;
+
+      document.getElementById('community-list').innerHTML = list.length
+        ? list.map((c, idx) => {
+            const id = String(c.id || idx);
+            const name = decodeEntities(c.name || 'Oyente');
+            const text = decodeEntities(c.text || '');
+            const rating = Math.min(5, Math.max(1, Number(c.rating) || 5));
+            const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+            const dt = parsePlayedAt(c.createdAt);
+            const dateStr = formatCommentDateEs(dt);
+            const isLiked = likedComments.has(id);
+            const likesCount = (Number(c.likes) || 0) + (isLiked ? 1 : 0);
+
+            return `
+              <div class="p-4 rounded-2xl bg-rcard/95 border border-white/10 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-rpink/20 border border-rpink/40 text-rpink font-black text-xs flex items-center justify-center shrink-0">${getInitials(name)}</div>
+                    <div class="font-extrabold text-sm text-white truncate">${name}</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-black/40 border border-white/10 text-[11px] font-black text-rgold shrink-0">${stars} ${rating}/5</span>
+                </div>
+                <p class="text-sm text-white/90 leading-snug">${text}</p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-[11px] font-semibold text-white/55">📅 ${dateStr}</span>
+                  <button type="button" onclick="toggleCommentLike('${encodeURIComponent(id)}')" class="px-3 py-1 rounded-full border text-xs font-bold flex items-center gap-1.5 transition ${isLiked ? 'bg-rpink/20 border-rpink text-rpink' : 'bg-black/35 border-white/10 text-white/80'}">
+                    <span>${isLiked ? '♥' : '♡'}</span><span>${likesCount}</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard border border-white/10">Sin mensajes aún.</div>';
     }
 
     document.getElementById('form-comment').addEventListener('submit', async (e) => {
@@ -584,7 +1005,9 @@
       const entry = {
         name: document.getElementById('com-name-input').value.trim(),
         text: document.getElementById('com-text-input').value.trim(),
-        rating: 5
+        rating: 5,
+        likes: 0,
+        createdAt: new Date()
       };
       if (window.fbSaveComment) {
         try { await window.fbSaveComment(entry); } catch (_) { community.unshift(entry); renderCommunity(); }
@@ -597,7 +1020,19 @@
       showToast('¡Mensaje publicado!');
     });
 
+    function updateTop10Clock() {
+      const el = document.getElementById('top10-clock-es');
+      if (!el) return;
+      el.textContent = new Intl.DateTimeFormat('es-ES', {
+        timeZone: 'Europe/Madrid',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date()) + ' CET';
+    }
+
     function renderTop10() {
+      updateTop10Clock();
       const sorted = [...top10].sort((a, b) => (b.votes || 0) - (a.votes || 0)).slice(0, 10);
       const podiumEl = document.getElementById('top10-podium');
       const listEl = document.getElementById('top10-list');
@@ -613,29 +1048,48 @@
         podiumEl.innerHTML = top3.map((item, idx) => {
           if (!item) return '<div></div>';
           const rank = idx === 1 ? 1 : (idx === 0 ? 2 : 3);
-          const height = rank === 1 ? 'py-4 bg-rgold/20 border-rgold/60' : 'py-2.5 bg-rcard border-white/10';
-          return `<div class="rounded-2xl border ${height} p-2 text-center">
-            <div class="text-xs font-black text-rgold">#${rank}</div>
-            <img src="${item.cover || FALLBACK_COVER}" onerror="this.src=FALLBACK_COVER" class="w-12 h-12 rounded-xl object-cover mx-auto my-1.5">
-            <div class="text-[10px] font-extrabold uppercase truncate">${decodeEntities(item.title)}</div>
-            <div class="text-[10px] text-white/65 truncate">${decodeEntities(item.artist || '')}</div>
-            <div class="text-[11px] font-black mt-1">🎧 ${item.votes || 0}</div>
-          </div>`;
+          const isFirst = rank === 1;
+          const title = decodeEntities(item.title || '');
+          const artist = decodeEntities(item.artist || '');
+          const cover = item.cover || FALLBACK_COVER;
+          return `
+            <div class="relative rounded-2xl border ${isFirst ? 'bg-rcard2 border-rgold shadow-[0_0_24px_rgba(255,214,0,0.18)] pt-6 pb-3 px-2 -mt-2' : 'bg-rcard/90 border-white/15 pt-5 pb-2.5 px-2'} text-center">
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[10px] font-black ${isFirst ? 'bg-rgold text-[#120a1c]' : 'bg-rcard border border-white/20 text-white/85'}">
+                ${isFirst ? '♛ #1' : '#' + rank}
+              </div>
+              <div class="relative mx-auto w-full aspect-square rounded-xl overflow-hidden border border-white/10 mb-2">
+                <img src="${cover}" onerror="this.src=FALLBACK_COVER" class="w-full h-full object-cover">
+                <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 text-rgold text-[11px] font-black flex items-center justify-center" title="Votar">★</button>
+              </div>
+              <div class="text-[11px] font-black uppercase leading-tight line-clamp-2 text-white">${title}</div>
+              <div class="text-[10px] text-white/65 uppercase truncate mt-0.5">${artist}</div>
+              <div class="text-xs font-black text-rgold mt-1.5">🎧 ${item.votes || 0}</div>
+            </div>
+          `;
         }).join('');
       }
 
       const rest = sorted.slice(3);
       if (listEl) {
-        listEl.innerHTML = rest.map((item, i) => `
-          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-rcard border border-white/10 text-xs">
-            <span class="font-black text-rgold w-6">#${i + 4}</span>
-            <img src="${item.cover || FALLBACK_COVER}" onerror="this.src=FALLBACK_COVER" class="w-9 h-9 rounded-lg object-cover">
-            <div class="flex-1 min-w-0">
-              <div class="font-bold uppercase truncate">${decodeEntities(item.title)}</div>
-              <div class="text-[10px] text-white/60 truncate">${decodeEntities(item.artist || '')}</div>
+        listEl.innerHTML = rest.map((item, i) => {
+          const title = decodeEntities(item.title || '');
+          const artist = decodeEntities(item.artist || '');
+          const cover = item.cover || FALLBACK_COVER;
+          return `
+            <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-rcard/90 border border-white/10 text-xs">
+              <span class="font-black text-rgold w-6 shrink-0">#${i + 4}</span>
+              <img src="${cover}" onerror="this.src=FALLBACK_COVER" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-white/10">
+              <div class="flex-1 min-w-0">
+                <div class="font-black uppercase truncate text-white">${title}</div>
+                <div class="text-[10px] text-white/65 uppercase truncate">${artist}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-black text-white/90 tabular-nums">${item.votes || 0}</span>
+                <button type="button" onclick="voteRecentTrack('${encodeURIComponent(title)}','${encodeURIComponent(artist)}','${encodeURIComponent(cover)}')" class="w-7 h-7 rounded-full bg-white/10 hover:bg-rgold/20 text-rgold font-black" title="Votar">★</button>
+              </div>
             </div>
-            <span class="font-black shrink-0">🎧 ${item.votes || 0}</span>
-          </div>`).join('');
+          `;
+        }).join('');
       }
     }
 
@@ -649,7 +1103,6 @@
     });
 
     document.getElementById('btn-play').addEventListener('click', () => {
-      const wrap = document.getElementById('live-cover-wrap');
       const eq = document.getElementById('eq-container');
       if (!isPlaying) {
         if (audio.src !== streamUrl) audio.src = streamUrl;
@@ -658,7 +1111,6 @@
         isPlaying = true;
         document.getElementById('icon-play').classList.add('hidden');
         document.getElementById('icon-pause').classList.remove('hidden');
-        wrap.classList.replace('cover-spin-paused', 'cover-spin');
         eq.classList.remove('eq-paused');
         document.getElementById('stream-status-text').textContent = 'R Urbana · En directo';
       } else {
@@ -666,7 +1118,6 @@
         isPlaying = false;
         document.getElementById('icon-play').classList.remove('hidden');
         document.getElementById('icon-pause').classList.add('hidden');
-        wrap.classList.replace('cover-spin', 'cover-spin-paused');
         eq.classList.add('eq-paused');
         document.getElementById('stream-status-text').textContent = 'R Urbana · En pausa';
       }
@@ -699,7 +1150,11 @@
     });
 
     renderLive();
+    renderRecent();
+    renderRequests();
+    renderCommunity();
     renderTop10();
+    setInterval(updateTop10Clock, 30000);
   </script>
 
   <script type="module">
@@ -879,12 +1334,16 @@
       }
     });
 
-    onSnapshot(query(collection(db, 'recientes'), orderBy('playedAt', 'desc'), limit(12)), (snap) => {
-      recentTracks = snap.docs.map(d => ({
-        title: d.data().title || 'Sin título',
-        artist: d.data().artist || 'R Urbana',
-        cover: d.data().artwork || FALLBACK_COVER
-      }));
+    onSnapshot(query(collection(db, 'recientes'), orderBy('playedAt', 'desc'), limit(60)), (snap) => {
+      recentTracks = snap.docs.map(d => {
+        const data = d.data();
+        return {
+          title: data.title || 'Sin título',
+          artist: data.artist || 'R Urbana',
+          cover: data.artwork || FALLBACK_COVER,
+          playedAtDate: parsePlayedAt(data.playedAt)
+        };
+      });
       renderRecent();
     });
 
@@ -908,7 +1367,7 @@
     window.reloadLibrary = loadLibrary;
     loadLibrary();
 
-    onSnapshot(query(collection(db, 'solicitudes'), orderBy('createdAt', 'desc'), limit(25)), (snap) => {
+    onSnapshot(query(collection(db, 'solicitudes'), orderBy('createdAt', 'desc'), limit(60)), (snap) => {
       requests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderRequests();
     });
@@ -939,6 +1398,7 @@
       name: entry.name,
       text: entry.text,
       rating: entry.rating || 5,
+      likes: 0,
       createdAt: new Date()
     });
 

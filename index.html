@@ -152,7 +152,7 @@
       <!-- TAB 1: EN VIVO -->
       <section id="view-live" class="tab-view flex flex-col items-center">
         <div id="live-cover-wrap" class="relative w-[78%] max-w-[290px] aspect-square mt-2 rounded-full overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)] border-2 border-white/15 bg-rcard cover-spin-paused transition-transform duration-500">
-          <img id="live-cover" src="logo.png" alt="Portada de canción" onerror="this.src='logo.png'" class="w-full h-full object-cover transition-opacity duration-500">
+          <img id="live-cover" src="logo.png" alt="Portada de canción" class="w-full h-full object-cover transition-opacity duration-500">
           <div class="absolute inset-0 m-auto w-9 h-9 rounded-full bg-[#120a1c]/85 border-2 border-white/25 pointer-events-none shadow-inner"></div>
           <div id="live-cover-loader" class="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center hidden">
             <div class="w-8 h-8 border-2 border-rgold border-t-transparent rounded-full animate-spin"></div>
@@ -243,7 +243,7 @@
       <section id="view-requests" class="tab-view hidden">
         <div class="flex items-center justify-between mb-3 mt-1">
           <h2 class="text-xl font-black tracking-tight">Solicitudes musicales</h2>
-          <button onclick="renderRequests(); renderLibrary();" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">↻</button>
+          <button onclick="reloadLibrary(); renderRequests();" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">↻</button>
         </div>
         <div class="grid grid-cols-2 gap-2.5 mb-3">
           <div class="p-3 rounded-2xl bg-rcard/90 border border-white/10">
@@ -261,12 +261,19 @@
         </div>
         <div id="req-panel-library">
           <input id="lib-search" type="text" placeholder="Buscar canción o artista..." oninput="renderLibrary()" class="w-full px-4 py-2.5 rounded-2xl bg-rcard border border-white/10 text-sm mb-3">
+          <div class="p-3 rounded-2xl bg-rcard/70 border border-white/10 mb-3 space-y-2">
+            <div class="text-[11px] font-bold text-rgold">¿No aparece? Pídela aquí:</div>
+            <div class="flex gap-2">
+              <input id="custom-req-input" type="text" placeholder="Artista - Canción" class="flex-1 px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs">
+              <button type="button" onclick="submitCustomRequest()" class="px-4 py-2 rounded-xl bg-rpink text-white font-black text-xs">Pedir</button>
+            </div>
+          </div>
           <div id="library-list" class="space-y-2.5"></div>
           <p id="lib-count-text" class="text-[11px] text-white/55 mt-3 text-center"></p>
         </div>
         <div id="req-panel-queue" class="hidden">
           <input id="req-search" type="text" placeholder="Buscar en cola..." oninput="renderRequests()" class="w-full px-4 py-2.5 rounded-2xl bg-rcard border border-white/10 text-sm mb-3">
-          <p id="req-count-text" class="text-[11px] text-white/55 mb-3">0 de 0 solicitudes</p>
+          <p id="req-count-text" class="text-[11px] text-white/55 mb-3">0 solicitudes</p>
           <div id="requests-list" class="space-y-3"></div>
         </div>
       </section>
@@ -283,7 +290,14 @@
 
       <!-- TAB 5: TOP 10 -->
       <section id="view-top10" class="tab-view hidden">
-        <h2 class="text-xl font-black tracking-tight mb-3 mt-1">R Urbana Chart</h2>
+        <div class="flex items-center justify-between mb-1 mt-1">
+          <h2 class="text-xl font-black tracking-tight">R Urbana Chart</h2>
+          <button onclick="renderTop10()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">↻</button>
+        </div>
+        <p class="text-xs text-white/60 mb-3">Las 10 más sonadas · Período: Últimos 30 días</p>
+        <div class="p-4 rounded-2xl bg-rcard/80 border border-white/10 text-xs text-white/75 text-center mb-3">
+          El Top 10 de R Urbana está listo. Se irá llenando automáticamente con cada canción que suene al aire y con los votos del botón <b>★ Votar en Fan Chart</b>.
+        </div>
         <div id="top10-podium" class="grid grid-cols-3 gap-2 items-end mb-4"></div>
         <div id="top10-list" class="space-y-2.5"></div>
       </section>
@@ -331,7 +345,7 @@
       </div>
     </div>
 
-    <div id="toast" class="pointer-events-none opacity-0 transition-opacity fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-rgold text-[#120a1c] text-xs font-black"></div>
+    <div id="toast" class="pointer-events-none opacity-0 transition-opacity fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-rgold text-[#120a1c] text-xs font-black text-center max-w-[90vw]"></div>
     <audio id="radio-audio" preload="none"></audio>
   </div>
 
@@ -342,7 +356,7 @@
     function decodeEntities(str) {
       if (!str) return '';
       const el = document.createElement('textarea');
-      el.innerHTML = str;
+      el.innerHTML = String(str);
       return el.value;
     }
 
@@ -364,7 +378,7 @@
       t.textContent = msg;
       t.classList.remove('opacity-0');
       clearTimeout(t._id);
-      t._id = setTimeout(() => t.classList.add('opacity-0'), 2400);
+      t._id = setTimeout(() => t.classList.add('opacity-0'), 2800);
     }
 
     function openModal(id) {
@@ -395,11 +409,33 @@
       document.getElementById('req-panel-queue').classList.toggle('hidden', isLib);
     }
 
+    const coverImg = document.getElementById('live-cover');
+    coverImg.addEventListener('error', async () => {
+      if (coverImg.dataset.retried) {
+        coverImg.src = FALLBACK_COVER;
+        return;
+      }
+      coverImg.dataset.retried = '1';
+      if (window.resolveArtworkNowPlaying) {
+        const art = await window.resolveArtworkNowPlaying(nowPlaying.title, nowPlaying.artist);
+        if (art && art !== FALLBACK_COVER) {
+          nowPlaying.cover = art;
+          coverImg.src = art;
+          document.getElementById('ambient-bg').style.backgroundImage = `url('${art}')`;
+          return;
+        }
+      }
+      coverImg.src = FALLBACK_COVER;
+    });
+
     function renderLive() {
-      document.getElementById('live-title').textContent = decodeEntities(nowPlaying.title) || 'R URBANA';
-      document.getElementById('live-artist').textContent = decodeEntities(nowPlaying.artist) || 'En directo';
+      const cleanTitle = decodeEntities(nowPlaying.title) || 'R URBANA';
+      const cleanArtist = decodeEntities(nowPlaying.artist) || 'En directo';
+      document.getElementById('live-title').textContent = cleanTitle;
+      document.getElementById('live-artist').textContent = cleanArtist;
       const cover = nowPlaying.cover || FALLBACK_COVER;
-      document.getElementById('live-cover').src = cover;
+      delete coverImg.dataset.retried;
+      coverImg.src = cover;
       document.getElementById('ambient-bg').style.backgroundImage = `url('${cover}')`;
       document.getElementById('rx-fire').textContent = reactions.fire;
       document.getElementById('rx-heart').textContent = reactions.heart;
@@ -427,32 +463,64 @@
 
     function renderLibrary() {
       const q = (document.getElementById('lib-search')?.value || '').toLowerCase();
-      const filtered = songLibrary.filter(s => s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q));
-      document.getElementById('req-quota-count').textContent = `${requestsQuota}/3`;
-      document.getElementById('lib-count-text').textContent = `${filtered.length} mostradas`;
+      const filtered = songLibrary.filter(s =>
+        decodeEntities(s.title).toLowerCase().includes(q) ||
+        decodeEntities(s.artist).toLowerCase().includes(q)
+      );
+      document.getElementById('req-quota-count').textContent = `${Math.max(0, requestsQuota)}/3`;
+      document.getElementById('lib-count-text').textContent = songLibrary.length
+        ? `${filtered.length} mostradas`
+        : 'Cargando biblioteca o sin canciones en Firestore (usa el campo de arriba para pedir).';
       document.getElementById('library-list').innerHTML = filtered.slice(0, 60).map(s => `
         <div class="flex items-center gap-3 p-3 rounded-2xl bg-rcard border border-white/10">
           <div class="flex-1 min-w-0"><div class="font-extrabold text-xs uppercase truncate">${decodeEntities(s.title)}</div><div class="text-[11px] text-white/60 truncate">${decodeEntities(s.artist)}</div></div>
-          <button onclick="requestSong('${s.id}')" class="w-9 h-9 rounded-xl bg-rpink text-white font-black">+</button>
+          <button type="button" onclick="requestSong('${encodeURIComponent(String(s.id))}')" class="w-9 h-9 rounded-xl bg-rpink text-white font-black active:scale-95">+</button>
         </div>`).join('');
     }
 
-    async function requestSong(id) {
-      if (requestsQuota <= 0) return showToast('Límite de 3 solicitudes alcanzado');
+    async function sendRequestToFirestore(song) {
+      showToast('Enviando solicitud...');
+      if (!window.fbSaveRequest) {
+        showToast('Firebase aún cargando, reintenta en 2s');
+        return;
+      }
+      try {
+        await window.fbSaveRequest(song);
+        requestsQuota = Math.max(0, requestsQuota - 1);
+        requests.unshift({ title: song.title, artist: song.artist });
+        renderLibrary();
+        renderRequests();
+        showToast(`Solicitada: ${decodeEntities(song.title)}`);
+      } catch (err) {
+        console.error(err);
+        showToast('Error al guardar: ' + (err?.code || 'revisa reglas Firestore'));
+      }
+    }
+
+    async function requestSong(encodedId) {
+      const id = decodeURIComponent(encodedId);
       const song = songLibrary.find(s => String(s.id) === String(id));
-      if (!song || !window.fbSaveRequest) return;
-      await window.fbSaveRequest(song);
-      requestsQuota--;
-      requests.unshift({ title: song.title, artist: song.artist });
-      renderLibrary();
-      renderRequests();
-      showToast(`Solicitada: ${decodeEntities(song.title)}`);
+      if (!song) return showToast('Canción no encontrada');
+      await sendRequestToFirestore(song);
+    }
+
+    async function submitCustomRequest() {
+      const input = document.getElementById('custom-req-input');
+      const raw = (input?.value || '').trim();
+      if (!raw) return showToast('Escribe artista y canción');
+      const parts = raw.split('-');
+      const artist = parts.length > 1 ? parts[0].trim() : 'R Urbana';
+      const title = parts.length > 1 ? parts.slice(1).join('-').trim() : raw;
+      await sendRequestToFirestore({ title, artist, filename: '' });
+      input.value = '';
     }
 
     function renderRequests() {
-      document.getElementById('req-count-text').textContent = `${requests.length} solicitudes`;
-      document.getElementById('requests-list').innerHTML = requests.length
-        ? requests.map(r => `<div class="p-3 rounded-2xl bg-rcard border border-white/10 text-xs font-bold">${decodeEntities(r.title)} — ${decodeEntities(r.artist)}</div>`).join('')
+      const q = (document.getElementById('req-search')?.value || '').toLowerCase();
+      const list = requests.filter(r => decodeEntities(r.title).toLowerCase().includes(q) || decodeEntities(r.artist).toLowerCase().includes(q));
+      document.getElementById('req-count-text').textContent = `${list.length} solicitudes`;
+      document.getElementById('requests-list').innerHTML = list.length
+        ? list.map(r => `<div class="p-3 rounded-2xl bg-rcard border border-white/10 text-xs font-bold">${decodeEntities(r.title)} — ${decodeEntities(r.artist)}</div>`).join('')
         : '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard">Sin solicitudes aún.</div>';
     }
 
@@ -474,7 +542,7 @@
       const sorted = [...top10].sort((a, b) => (b.votes || 0) - (a.votes || 0)).slice(0, 10);
       document.getElementById('top10-list').innerHTML = sorted.length
         ? sorted.map((item, i) => `<div class="flex items-center justify-between p-3 rounded-2xl bg-rcard border border-white/10 text-xs"><span class="font-black text-rgold">#${i + 1}</span><span class="flex-1 mx-2 truncate font-bold">${decodeEntities(item.title)}</span><span class="font-black">🎧 ${item.votes || 0}</span></div>`).join('')
-        : '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard">Aún sin votos en el chart.</div>';
+        : '';
     }
 
     const audio = document.getElementById('radio-audio');
@@ -550,37 +618,36 @@
     }));
 
     const artworkCache = new Map();
-    const BRAND_TERMS = ['r urbana', 'planet media', 'en directo', 'cuña', 'promo', 'jingle'];
+    const GENERIC_ONLY = ['en directo', 'cuña', 'promo', 'jingle', 'planet media'];
     let lastArtworkKey = '';
 
-    function isBrandOrGeneric(title, artist) {
-      const combined = `${decodeEntities(title)} ${decodeEntities(artist)}`.toLowerCase();
-      return BRAND_TERMS.some(term => combined.includes(term));
-    }
-
     async function resolveArtwork(title, artist, artworkFromDb) {
-      if (artworkFromDb && !artworkFromDb.includes('logo.png')) return artworkFromDb;
-      if (isBrandOrGeneric(title, artist)) return FALLBACK_COVER;
+      const dbArt = (artworkFromDb || '').trim();
+      if (dbArt && dbArt.startsWith('http') && !dbArt.includes('logo.png')) return dbArt;
 
       const cleanTitle = decodeEntities(title || '').replace(/\(.*?\)|\[.*?\]/g, '').trim();
-      const cleanArtist = decodeEntities(artist || '').replace(/feat\.|ft\.|&/gi, ' ').trim();
-      if (!cleanTitle) return FALLBACK_COVER;
+      const rawArtist = decodeEntities(artist || '').replace(/feat\.|ft\.|&/gi, ' ').trim();
+      const cleanArtist = /^r\s*urbana$/i.test(rawArtist) ? '' : rawArtist;
 
-      const cacheKey = `${cleanArtist.toLowerCase()}|${cleanTitle.toLowerCase()}`;
-      if (artworkCache.has(cacheKey)) return artworkCache.get(cacheKey);
+      const combined = `${cleanTitle} ${cleanArtist}`.toLowerCase();
+      if (!cleanTitle || GENERIC_ONLY.some(g => combined === g)) return FALLBACK_COVER;
+
+      const queryText = `${cleanArtist} ${cleanTitle}`.trim();
+      if (artworkCache.has(queryText)) return artworkCache.get(queryText);
 
       try {
-        const q = encodeURIComponent(`${cleanArtist} ${cleanTitle}`.trim());
-        const res = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&entity=song&limit=1`);
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(queryText)}&media=music&entity=song&limit=1`);
         const data = await res.json();
         const art = data?.results?.[0]?.artworkUrl100;
         const resolved = art ? art.replace('100x100bb', '600x600bb') : FALLBACK_COVER;
-        artworkCache.set(cacheKey, resolved);
+        artworkCache.set(queryText, resolved);
         return resolved;
       } catch {
         return FALLBACK_COVER;
       }
     }
+
+    window.resolveArtworkNowPlaying = (title, artist) => resolveArtwork(title, artist, '');
 
     onSnapshot(doc(db, 'now_playing', 'current'), async (snap) => {
       if (!snap.exists()) return;
@@ -611,7 +678,7 @@
       renderRecent();
     });
 
-    (async () => {
+    async function loadLibrary() {
       try {
         const snap = await getDocs(query(collection(db, 'biblioteca'), limit(200)));
         if (!snap.empty) {
@@ -624,8 +691,12 @@
           document.getElementById('lib-total-count').textContent = '13.991+';
           renderLibrary();
         }
-      } catch {}
-    })();
+      } catch (err) {
+        console.warn('biblioteca:', err);
+      }
+    }
+    window.reloadLibrary = loadLibrary;
+    loadLibrary();
 
     window.fbSaveRequest = (song) => setDoc(doc(collection(db, 'solicitudes'), String(Date.now())), {
       title: song.title,

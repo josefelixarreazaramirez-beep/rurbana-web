@@ -120,11 +120,10 @@
 
     <!-- Top Header -->
     <header class="relative z-20 flex items-center justify-between px-4 pt-4 pb-3 border-b border-white/5 bg-[#120a1c]/50 backdrop-blur-md">
-      <button id="btn-menu" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition flex items-center justify-center text-white" aria-label="Abrir Modo Cabina">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
+      <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/40 border border-white/10 text-[11px] font-semibold">
+        <span class="w-2 h-2 rounded-full bg-rgold live-dot"></span>
+        <span id="listeners-count">LIVE</span>
+      </div>
 
       <div class="flex flex-col items-center justify-center leading-none select-none">
         <div class="flex items-center justify-center gap-1.5">
@@ -139,17 +138,11 @@
         <div class="text-[8.5px] font-bold tracking-[0.22em] text-white/70 mt-0.5 uppercase">El sonido de la calle</div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/40 border border-white/10 text-[11px] font-semibold">
-          <span class="w-2 h-2 rounded-full bg-rgold live-dot"></span>
-          <span id="listeners-count">LIVE</span>
-        </div>
-        <button id="btn-share" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition flex items-center justify-center text-white" aria-label="Compartir emisora">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
-          </svg>
-        </button>
-      </div>
+      <button id="btn-share" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition flex items-center justify-center text-white" aria-label="Compartir emisora">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+        </svg>
+      </button>
     </header>
 
     <!-- Main Scrollable Content Area -->
@@ -308,10 +301,7 @@
           <h2 class="text-xl font-black tracking-tight">R Urbana Chart</h2>
           <button onclick="renderTop10()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">↻</button>
         </div>
-        <p class="text-xs text-white/60 mb-3">Las 10 más sonadas · Período: Últimos 30 días</p>
-        <div class="p-4 rounded-2xl bg-rcard/80 border border-white/10 text-xs text-white/75 text-center mb-3">
-          El Top 10 de R Urbana está listo. Se irá llenando automáticamente con cada canción que suene al aire y con los votos del botón <b>★ Votar en Fan Chart</b>.
-        </div>
+        <p class="text-xs text-white/60 mb-3">Las 10 más votadas por los oyentes</p>
         <div id="top10-podium" class="grid grid-cols-3 gap-2 items-end mb-4"></div>
         <div id="top10-list" class="space-y-2.5"></div>
       </section>
@@ -327,7 +317,7 @@
     </nav>
 
     <!-- Modals -->
-    <div id="modal-comment" class="app-modal hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div id="modal-comment" class="app-modal hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="w-full max-w-sm rounded-3xl bg-rcard border border-white/15 p-5">
         <div class="flex justify-between mb-3"><h3 class="font-black">Deja tu mensaje</h3><button onclick="closeModal('modal-comment')">✕</button></div>
         <form id="form-comment" class="space-y-3">
@@ -338,7 +328,7 @@
       </div>
     </div>
 
-    <div id="modal-timer" class="app-modal hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div id="modal-timer" class="app-modal hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="w-full max-w-xs rounded-3xl bg-rcard border border-white/15 p-5 text-center">
         <div class="flex justify-between mb-3"><h3 class="font-black">Temporizador</h3><button onclick="closeModal('modal-timer')">✕</button></div>
         <div class="grid grid-cols-2 gap-2 mb-3">
@@ -348,14 +338,6 @@
           <button onclick="setSleepTimer(60)" class="py-2 rounded-xl bg-white/10 text-sm font-bold">60 min</button>
         </div>
         <button onclick="setSleepTimer(0)" class="w-full py-2 rounded-xl bg-black/40 text-xs font-bold">Desactivar</button>
-      </div>
-    </div>
-
-    <div id="modal-cabina" class="app-modal hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-      <div class="w-full max-w-md rounded-3xl bg-rcard border border-rgold/30 p-5 space-y-3">
-        <div class="flex justify-between items-center"><h3 class="font-black text-rgold">Modo Cabina</h3><button onclick="closeModal('modal-cabina')">✕</button></div>
-        <input id="cab-stream" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs">
-        <button onclick="cabinaSaveStream()" class="w-full py-2 rounded-xl bg-rgold text-[#120a1c] font-black text-xs">Guardar stream</button>
       </div>
     </div>
 
@@ -384,7 +366,7 @@
     let reactions = { fire: 1, heart: 0, love: 0, hands: 0 };
     let liveLikes = 0;
     let requestsQuota = 3;
-    let streamUrl = localStorage.getItem('r_urbana_stream') || DEFAULT_STREAM_URL;
+    const streamUrl = DEFAULT_STREAM_URL;
     let isPlaying = false;
     let sleepTimerId = null;
 
@@ -401,10 +383,7 @@
       if (el) el.textContent = msg || '';
     }
 
-    function openModal(id) {
-      document.getElementById(id)?.classList.remove('hidden');
-      if (id === 'modal-cabina') document.getElementById('cab-stream').value = streamUrl;
-    }
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
 
     function switchTab(tab) {
@@ -412,10 +391,12 @@
       document.getElementById('view-' + tab)?.classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => {
         const active = b.dataset.tab === tab;
-        b.classList.toggle('bg-rpink/20', active);
-        b.classList.toggle('border-rpink/50', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('text-white/60', !active);
+        b.classList.remove('bg-rpink/20', 'border', 'border-rpink/50', 'text-white', 'text-white/60');
+        if (active) {
+          b.classList.add('bg-rpink/20', 'border', 'border-rpink/50', 'text-white');
+        } else {
+          b.classList.add('text-white/60');
+        }
       });
       if (tab === 'recent') renderRecent();
       if (tab === 'requests') { renderLibrary(); renderRequests(); }
@@ -467,12 +448,21 @@
     function reactEmoji(k) { reactions[k] = (reactions[k] || 0) + 1; renderLive(); showToast('¡Gracias por reaccionar!'); }
     document.getElementById('btn-like-song').addEventListener('click', () => { liveLikes++; renderLive(); showToast('Te gusta esta canción ❤️'); });
 
-    document.getElementById('btn-vote-fanchart').addEventListener('click', () => {
-      const ex = top10.find(t => t.title.toLowerCase() === nowPlaying.title.toLowerCase());
-      if (ex) ex.votes = (ex.votes || 0) + 1;
-      else top10.push({ id: Date.now(), title: nowPlaying.title, artist: nowPlaying.artist, votes: 1, cover: nowPlaying.cover || FALLBACK_COVER });
-      renderTop10();
-      showToast('★ Voto sumado al R Urbana Chart');
+    document.getElementById('btn-vote-fanchart').addEventListener('click', async () => {
+      if (!nowPlaying.title || nowPlaying.title === 'R URBANA') {
+        return showToast('Espera a que suene una canción para votar');
+      }
+      if (window.fbVoteTop10) {
+        try {
+          await window.fbVoteTop10(nowPlaying);
+          showToast('★ ¡Voto sumado al R Urbana Chart!');
+        } catch (err) {
+          console.error(err);
+          showToast('No se pudo registrar el voto');
+        }
+      } else {
+        showToast('Firebase aún cargando...');
+      }
     });
 
     function renderRecent() {
@@ -612,9 +602,44 @@
 
     function renderTop10() {
       const sorted = [...top10].sort((a, b) => (b.votes || 0) - (a.votes || 0)).slice(0, 10);
-      document.getElementById('top10-list').innerHTML = sorted.length
-        ? sorted.map((item, i) => `<div class="flex items-center justify-between p-3 rounded-2xl bg-rcard border border-white/10 text-xs"><span class="font-black text-rgold">#${i + 1}</span><span class="flex-1 mx-2 truncate font-bold">${decodeEntities(item.title)}</span><span class="font-black">🎧 ${item.votes || 0}</span></div>`).join('')
-        : '';
+      const podiumEl = document.getElementById('top10-podium');
+      const listEl = document.getElementById('top10-list');
+
+      if (!sorted.length) {
+        if (podiumEl) podiumEl.innerHTML = '';
+        if (listEl) listEl.innerHTML = '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard">Aún no hay votos. ¡Sé el primero en votar con ★ Votar en Fan Chart!</div>';
+        return;
+      }
+
+      const top3 = [sorted[1], sorted[0], sorted[2]];
+      if (podiumEl) {
+        podiumEl.innerHTML = top3.map((item, idx) => {
+          if (!item) return '<div></div>';
+          const rank = idx === 1 ? 1 : (idx === 0 ? 2 : 3);
+          const height = rank === 1 ? 'py-4 bg-rgold/20 border-rgold/60' : 'py-2.5 bg-rcard border-white/10';
+          return `<div class="rounded-2xl border ${height} p-2 text-center">
+            <div class="text-xs font-black text-rgold">#${rank}</div>
+            <img src="${item.cover || FALLBACK_COVER}" onerror="this.src=FALLBACK_COVER" class="w-12 h-12 rounded-xl object-cover mx-auto my-1.5">
+            <div class="text-[10px] font-extrabold uppercase truncate">${decodeEntities(item.title)}</div>
+            <div class="text-[10px] text-white/65 truncate">${decodeEntities(item.artist || '')}</div>
+            <div class="text-[11px] font-black mt-1">🎧 ${item.votes || 0}</div>
+          </div>`;
+        }).join('');
+      }
+
+      const rest = sorted.slice(3);
+      if (listEl) {
+        listEl.innerHTML = rest.map((item, i) => `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-rcard border border-white/10 text-xs">
+            <span class="font-black text-rgold w-6">#${i + 4}</span>
+            <img src="${item.cover || FALLBACK_COVER}" onerror="this.src=FALLBACK_COVER" class="w-9 h-9 rounded-lg object-cover">
+            <div class="flex-1 min-w-0">
+              <div class="font-bold uppercase truncate">${decodeEntities(item.title)}</div>
+              <div class="text-[10px] text-white/60 truncate">${decodeEntities(item.artist || '')}</div>
+            </div>
+            <span class="font-black shrink-0">🎧 ${item.votes || 0}</span>
+          </div>`).join('');
+      }
     }
 
     const audio = document.getElementById('radio-audio');
@@ -660,25 +685,18 @@
       closeModal('modal-timer');
     }
 
-    document.getElementById('btn-menu').addEventListener('click', () => openModal('modal-cabina'));
-    function cabinaSaveStream() {
-      streamUrl = document.getElementById('cab-stream').value.trim() || DEFAULT_STREAM_URL;
-      localStorage.setItem('r_urbana_stream', streamUrl);
-      closeModal('modal-cabina');
-      showToast('Stream guardado');
-    }
-
     document.getElementById('btn-share').addEventListener('click', () => {
       if (navigator.share) navigator.share({ title: 'R Urbana', url: location.href }).catch(() => {});
       else { navigator.clipboard?.writeText(location.href); showToast('Enlace copiado'); }
     });
 
     renderLive();
+    renderTop10();
   </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot, query, orderBy, limit, getDocs, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const db = getFirestore(initializeApp({
       apiKey: "AIzaSyAlvcS3xfbFJcAOvDj_xEyHhcrHO41eW34",
@@ -693,6 +711,14 @@
     const GENERIC_ONLY = ['en directo', 'cuña', 'promo', 'jingle', 'planet media'];
     let lastArtworkKey = '';
     const watchedReqUnsubs = new Map();
+
+    function makeSongKey(title, artist) {
+      return `${decodeEntities(title)}_${decodeEntities(artist)}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, '')
+        .slice(0, 80) || 'pista';
+    }
 
     function fetchJsonp(url, timeoutMs = 4500) {
       return new Promise((resolve) => {
@@ -851,6 +877,23 @@
       community = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderCommunity();
     });
+
+    onSnapshot(query(collection(db, 'top10'), orderBy('votes', 'desc'), limit(10)), (snap) => {
+      top10 = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderTop10();
+    });
+
+    window.fbVoteTop10 = async (song) => {
+      const id = makeSongKey(song.title, song.artist);
+      const ref = doc(db, 'top10', id);
+      await setDoc(ref, {
+        title: decodeEntities(song.title || ''),
+        artist: decodeEntities(song.artist || ''),
+        cover: song.cover || FALLBACK_COVER,
+        votes: increment(1),
+        updatedAt: new Date()
+      }, { merge: true });
+    };
 
     window.fbSaveComment = (entry) => addDoc(collection(db, 'comunidad'), {
       name: entry.name,

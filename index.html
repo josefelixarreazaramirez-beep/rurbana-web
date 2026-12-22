@@ -100,7 +100,6 @@
       background-size: cover;
       background-position: center;
       filter: blur(55px) saturate(1.4) brightness(0.42);
-      transition: background-image 0.7s ease, opacity 0.7s ease;
     }
 
     @keyframes spinSlow {
@@ -422,7 +421,6 @@
         if (art && art !== FALLBACK_COVER) {
           nowPlaying.cover = art;
           coverImg.src = art;
-          document.getElementById('ambient-bg').style.backgroundImage = `url('${art}')`;
           return;
         }
       }
@@ -437,7 +435,6 @@
       const cover = nowPlaying.cover || FALLBACK_COVER;
       delete coverImg.dataset.retried;
       coverImg.src = cover;
-      document.getElementById('ambient-bg').style.backgroundImage = `url('${cover}')`;
       document.getElementById('rx-fire').textContent = reactions.fire;
       document.getElementById('rx-heart').textContent = reactions.heart;
       document.getElementById('rx-love').textContent = reactions.love;
@@ -643,11 +640,39 @@
     }
 
     const audio = document.getElementById('radio-audio');
+    let reconnectTimer = null;
+    let lastReconnectAt = 0;
+
+    function scheduleStreamReconnect(reason) {
+      if (!isPlaying) return;
+      const now = Date.now();
+      if (now - lastReconnectAt < 4000) return;
+      lastReconnectAt = now;
+      clearTimeout(reconnectTimer);
+      document.getElementById('stream-status-text').textContent = `R Urbana · ${reason}`;
+      reconnectTimer = setTimeout(() => {
+        if (!isPlaying) return;
+        audio.src = streamUrl;
+        audio.load();
+        audio.play().catch(() => {});
+      }, 2500);
+    }
+
+    audio.addEventListener('waiting', () => {
+      if (isPlaying) document.getElementById('stream-status-text').textContent = 'R Urbana · Cargando buffer...';
+    });
+    audio.addEventListener('playing', () => {
+      clearTimeout(reconnectTimer);
+      if (isPlaying) document.getElementById('stream-status-text').textContent = 'R Urbana · En directo';
+    });
+    audio.addEventListener('stalled', () => scheduleStreamReconnect('Reconectando...'));
+    audio.addEventListener('error', () => scheduleStreamReconnect('Reintentando señal...'));
+
     document.getElementById('btn-play').addEventListener('click', () => {
       const wrap = document.getElementById('live-cover-wrap');
       const eq = document.getElementById('eq-container');
       if (!isPlaying) {
-        audio.src = streamUrl;
+        if (audio.src !== streamUrl) audio.src = streamUrl;
         audio.volume = document.getElementById('volume-slider').value / 100;
         audio.play().catch(() => {});
         isPlaying = true;
@@ -657,6 +682,7 @@
         eq.classList.remove('eq-paused');
         document.getElementById('stream-status-text').textContent = 'R Urbana · En directo';
       } else {
+        clearTimeout(reconnectTimer);
         audio.pause();
         isPlaying = false;
         document.getElementById('icon-play').classList.remove('hidden');
@@ -681,7 +707,11 @@
     function setSleepTimer(min) {
       clearTimeout(sleepTimerId);
       document.getElementById('timer-label').textContent = min ? `${min} min` : 'Temporizador';
-      if (min) sleepTimerId = setTimeout(() => { audio.pause(); isPlaying = false; }, min * 60000);
+      if (min) sleepTimerId = setTimeout(() => {
+        clearTimeout(reconnectTimer);
+        audio.pause();
+        isPlaying = false;
+      }, min * 60000);
       closeModal('modal-timer');
     }
 

@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8">
@@ -694,30 +694,101 @@
     let lastArtworkKey = '';
     const watchedReqUnsubs = new Map();
 
+    function fetchJsonp(url, timeoutMs = 4500) {
+      return new Promise((resolve) => {
+        const cbName = '__rurbana_cb_' + Math.random().toString(36).slice(2);
+        const script = document.createElement('script');
+        let done = false;
+
+        const finish = (data) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          delete window[cbName];
+          script.remove();
+          resolve(data || null);
+        };
+
+        const timer = setTimeout(() => finish(null), timeoutMs);
+        window[cbName] = (data) => finish(data);
+
+        script.src = url.includes('callback=') ? url : `${url}${url.includes('?') ? '&' : '?'}callback=${cbName}`;
+        script.onerror = () => finish(null);
+        document.head.appendChild(script);
+      });
+    }
+
     async function resolveArtwork(title, artist, artworkFromDb) {
       const dbArt = (artworkFromDb || '').trim();
-      if (dbArt && dbArt.startsWith('http') && !dbArt.includes('logo.png')) return dbArt;
+      if (dbArt && dbArt.startsWith('http') && !dbArt.includes('logo.png') && !dbArt.includes('icon-')) {
+        return dbArt;
+      }
 
-      const cleanTitle = decodeEntities(title || '').replace(/\(.*?\)|\[.*?\]/g, '').trim();
-      const rawArtist = decodeEntities(artist || '').replace(/feat\.|ft\.|&/gi, ' ').trim();
-      const cleanArtist = /^r\s*urbana$/i.test(rawArtist) ? '' : rawArtist;
+      let cleanTitle = decodeEntities(title || '')
+        .replace(/\(.*?\)|\[.*?\]/g, ' ')
+        .replace(/#[\wáéíóúñ]+/gi, ' ')
+        .replace(/\b(prod\.?|by|official\s*video|video\s*oficial|lyric\s*video|audio|feat\.?|ft\.?)\b.*$/i, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
 
-      const combined = `${cleanTitle} ${cleanArtist}`.toLowerCase();
+      let cleanArtist = decodeEntities(artist || '')
+        .replace(/\b(feat\.?|ft\.?)\b.*$/i, ' ')
+        .replace(/&/g, ' ')
+        .replace(/\br\s*urbana\b/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const splitMatch = cleanTitle.match(/^(.+?)\s*[-–—]\s*(.+)$/);
+      if (splitMatch) {
+        if (!cleanArtist || cleanArtist.toLowerCase() === splitMatch[1].trim().toLowerCase()) {
+          cleanArtist = splitMatch[1].trim();
+        }
+        cleanTitle = splitMatch[2].trim();
+      }
+
+      const combined = `${cleanTitle} ${cleanArtist}`.toLowerCase().trim();
       if (!cleanTitle || GENERIC_ONLY.some(g => combined === g)) return FALLBACK_COVER;
 
-      const queryText = `${cleanArtist} ${cleanTitle}`.trim();
-      if (artworkCache.has(queryText)) return artworkCache.get(queryText);
-
-      try {
-        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(queryText)}&media=music&entity=song&limit=1`);
-        const data = await res.json();
-        const art = data?.results?.[0]?.artworkUrl100;
-        const resolved = art ? art.replace('100x100bb', '600x600bb') : FALLBACK_COVER;
-        artworkCache.set(queryText, resolved);
-        return resolved;
-      } catch {
-        return FALLBACK_COVER;
+      const cacheKey = `${cleanArtist.toLowerCase()}|${cleanTitle.toLowerCase()}`;
+      if (artworkCache.has(cacheKey)) {
+        const cached = artworkCache.get(cacheKey);
+        if (cached !== FALLBACK_COVER) return cached;
       }
+
+      const queries = [
+        `${cleanArtist} ${cleanTitle}`.trim(),
+        cleanTitle
+      ].filter((v, i, arr) => v && arr.indexOf(v) === i);
+
+      for (const q of queries) {
+        try {
+          const res = await fetch(
+            `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&limit=3`
+          );
+          const data = await res.json();
+          const hit = data?.results?.find(r => r.artworkUrl100);
+          if (hit?.artworkUrl100) {
+            const resolved = hit.artworkUrl100.replace('100x100bb', '600x600bb');
+            artworkCache.set(cacheKey, resolved);
+            return resolved;
+          }
+        } catch (_) {}
+      }
+
+      for (const q of queries) {
+        const data = await fetchJsonp(
+          `https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=3&output=jsonp`
+        );
+        const hit = data?.data?.find(r => r?.album?.cover_xl || r?.album?.cover_big || r?.album?.cover_medium);
+        const resolved = hit?.album?.cover_xl || hit?.album?.cover_big || hit?.album?.cover_medium;
+        if (resolved) {
+          artworkCache.set(cacheKey, resolved);
+          return resolved;
+        }
+      }
+
+      artworkCache.set(cacheKey, FALLBACK_COVER);
+      return FALLBACK_COVER;
     }
 
     window.resolveArtworkNowPlaying = (title, artist) => resolveArtwork(title, artist, '');

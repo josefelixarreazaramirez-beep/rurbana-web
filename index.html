@@ -259,18 +259,25 @@
           <button id="subtab-req-queue" onclick="switchRequestSubtab('queue')" class="py-2.5 px-3 rounded-full bg-white/10 border border-white/15 text-white font-bold text-sm">Recientes</button>
           <button id="subtab-req-library" onclick="switchRequestSubtab('library')" class="py-2.5 px-3 rounded-full bg-rgold text-[#120a1c] font-extrabold text-sm">+ Solicitar canción</button>
         </div>
+
         <div id="req-panel-library">
-          <input id="lib-search" type="text" placeholder="Buscar canción o artista..." oninput="renderLibrary()" class="w-full px-4 py-2.5 rounded-2xl bg-rcard border border-white/10 text-sm mb-3">
-          <div class="p-3 rounded-2xl bg-rcard/70 border border-white/10 mb-3 space-y-2">
-            <div class="text-[11px] font-bold text-rgold">¿No aparece? Pídela aquí:</div>
-            <div class="flex gap-2">
-              <input id="custom-req-input" type="text" placeholder="Artista - Canción" class="flex-1 px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs">
-              <button type="button" onclick="submitCustomRequest()" class="px-4 py-2 rounded-xl bg-rpink text-white font-black text-xs">Pedir</button>
+          <form id="form-request-song" onsubmit="submitDirectRequest(event)" class="p-3.5 rounded-2xl bg-rcard border border-rgold/35 mb-3 space-y-2.5">
+            <div class="text-xs font-black text-rgold uppercase tracking-wide">Escribir y solicitar canción</div>
+            <input id="req-title-input" type="text" required placeholder="Nombre de la canción *" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="req-artist-input" type="text" placeholder="Artista (opcional)" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs">
+              <input id="req-user-input" type="text" placeholder="Tu nombre (opcional)" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs">
             </div>
-          </div>
+            <button type="submit" class="w-full py-2.5 rounded-full bg-gradient-to-r from-rpink to-rpinkDark text-white font-black text-sm active:scale-95 transition">
+              Enviar solicitud
+            </button>
+          </form>
+
+          <input id="lib-search" type="text" placeholder="O busca en la biblioteca..." oninput="renderLibrary()" class="w-full px-4 py-2.5 rounded-2xl bg-rcard border border-white/10 text-sm mb-3">
           <div id="library-list" class="space-y-2.5"></div>
           <p id="lib-count-text" class="text-[11px] text-white/55 mt-3 text-center"></p>
         </div>
+
         <div id="req-panel-queue" class="hidden">
           <input id="req-search" type="text" placeholder="Buscar en cola..." oninput="renderRequests()" class="w-full px-4 py-2.5 rounded-2xl bg-rcard border border-white/10 text-sm mb-3">
           <p id="req-count-text" class="text-[11px] text-white/55 mb-3">0 solicitudes</p>
@@ -470,7 +477,7 @@
       document.getElementById('req-quota-count').textContent = `${Math.max(0, requestsQuota)}/3`;
       document.getElementById('lib-count-text').textContent = songLibrary.length
         ? `${filtered.length} mostradas`
-        : 'Cargando biblioteca o sin canciones en Firestore (usa el campo de arriba para pedir).';
+        : 'Cargando biblioteca... mientras tanto puedes escribir y pedir arriba.';
       document.getElementById('library-list').innerHTML = filtered.slice(0, 60).map(s => `
         <div class="flex items-center gap-3 p-3 rounded-2xl bg-rcard border border-white/10">
           <div class="flex-1 min-w-0"><div class="font-extrabold text-xs uppercase truncate">${decodeEntities(s.title)}</div><div class="text-[11px] text-white/60 truncate">${decodeEntities(s.artist)}</div></div>
@@ -482,18 +489,20 @@
       showToast('Enviando solicitud...');
       if (!window.fbSaveRequest) {
         showToast('Firebase aún cargando, reintenta en 2s');
-        return;
+        return false;
       }
       try {
         await window.fbSaveRequest(song);
         requestsQuota = Math.max(0, requestsQuota - 1);
-        requests.unshift({ title: song.title, artist: song.artist });
+        requests.unshift({ title: song.title, artist: song.artist, user: song.user || 'Oyente R Urbana' });
         renderLibrary();
         renderRequests();
         showToast(`Solicitada: ${decodeEntities(song.title)}`);
+        return true;
       } catch (err) {
         console.error(err);
         showToast('Error al guardar: ' + (err?.code || 'revisa reglas Firestore'));
+        return false;
       }
     }
 
@@ -504,20 +513,31 @@
       await sendRequestToFirestore(song);
     }
 
-    async function submitCustomRequest() {
-      const input = document.getElementById('custom-req-input');
-      const raw = (input?.value || '').trim();
-      if (!raw) return showToast('Escribe artista y canción');
-      const parts = raw.split('-');
-      const artist = parts.length > 1 ? parts[0].trim() : 'R Urbana';
-      const title = parts.length > 1 ? parts.slice(1).join('-').trim() : raw;
-      await sendRequestToFirestore({ title, artist, filename: '' });
-      input.value = '';
+    async function submitDirectRequest(e) {
+      e.preventDefault();
+      const titleEl = document.getElementById('req-title-input');
+      const artistEl = document.getElementById('req-artist-input');
+      const userEl = document.getElementById('req-user-input');
+
+      const title = (titleEl?.value || '').trim();
+      if (!title) return showToast('Escribe el nombre de la canción');
+
+      const artist = (artistEl?.value || '').trim() || 'Por confirmar';
+      const user = (userEl?.value || '').trim() || 'Oyente R Urbana';
+
+      const ok = await sendRequestToFirestore({ title, artist, filename: '', user });
+      if (ok) {
+        titleEl.value = '';
+        artistEl.value = '';
+      }
     }
 
     function renderRequests() {
       const q = (document.getElementById('req-search')?.value || '').toLowerCase();
-      const list = requests.filter(r => decodeEntities(r.title).toLowerCase().includes(q) || decodeEntities(r.artist).toLowerCase().includes(q));
+      const list = requests.filter(r =>
+        decodeEntities(r.title).toLowerCase().includes(q) ||
+        decodeEntities(r.artist).toLowerCase().includes(q)
+      );
       document.getElementById('req-count-text').textContent = `${list.length} solicitudes`;
       document.getElementById('requests-list').innerHTML = list.length
         ? list.map(r => `<div class="p-3 rounded-2xl bg-rcard border border-white/10 text-xs font-bold">${decodeEntities(r.title)} — ${decodeEntities(r.artist)}</div>`).join('')
@@ -702,7 +722,7 @@
       title: song.title,
       artist: song.artist,
       filename: song.filename || '',
-      user: 'Oyente R Urbana',
+      user: song.user || 'Oyente R Urbana',
       status: 'pending',
       createdAt: new Date()
     });

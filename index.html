@@ -136,7 +136,7 @@
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/40 border border-white/10 text-[11px] font-semibold">
           <span class="w-2 h-2 rounded-full bg-rgold live-dot"></span>
-          <span id="listeners-count">—</span>
+          <span id="listeners-count">LIVE</span>
         </div>
         <button id="btn-share" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition flex items-center justify-center text-white" aria-label="Compartir emisora">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -271,6 +271,7 @@
             <button type="submit" class="w-full py-2.5 rounded-full bg-gradient-to-r from-rpink to-rpinkDark text-white font-black text-sm active:scale-95 transition">
               Enviar solicitud
             </button>
+            <p id="req-live-status" class="text-[11px] text-rgold/90 text-center min-h-[16px]"></p>
           </form>
 
           <input id="lib-search" type="text" placeholder="O busca en la biblioteca..." oninput="renderLibrary()" class="w-full px-4 py-2.5 rounded-2xl bg-rcard border border-white/10 text-sm mb-3">
@@ -370,6 +371,7 @@
     let nowPlaying = { title: 'R URBANA', artist: 'En directo', cover: FALLBACK_COVER };
     let recentTracks = [];
     let songLibrary = [];
+    let libraryTotalReal = 0;
     let requests = [];
     let community = [];
     let top10 = [];
@@ -385,7 +387,12 @@
       t.textContent = msg;
       t.classList.remove('opacity-0');
       clearTimeout(t._id);
-      t._id = setTimeout(() => t.classList.add('opacity-0'), 2800);
+      t._id = setTimeout(() => t.classList.add('opacity-0'), 3200);
+    }
+
+    function setRequestStatusText(msg) {
+      const el = document.getElementById('req-live-status');
+      if (el) el.textContent = msg || '';
     }
 
     function openModal(id) {
@@ -474,6 +481,9 @@
         decodeEntities(s.title).toLowerCase().includes(q) ||
         decodeEntities(s.artist).toLowerCase().includes(q)
       );
+      document.getElementById('lib-total-count').textContent = libraryTotalReal
+        ? `${libraryTotalReal.toLocaleString('es-ES')}+`
+        : `${songLibrary.length}`;
       document.getElementById('req-quota-count').textContent = `${Math.max(0, requestsQuota)}/3`;
       document.getElementById('lib-count-text').textContent = songLibrary.length
         ? `${filtered.length} mostradas`
@@ -487,21 +497,30 @@
 
     async function sendRequestToFirestore(song) {
       showToast('Enviando solicitud...');
+      setRequestStatusText('Enviando a la cabina de R Urbana...');
       if (!window.fbSaveRequest) {
         showToast('Firebase aún cargando, reintenta en 2s');
+        setRequestStatusText('Firebase aún cargando...');
         return false;
       }
       try {
-        await window.fbSaveRequest(song);
+        const cleanSong = {
+          title: String(song.title || '').trim(),
+          artist: String(song.artist || '').trim(),
+          filename: String(song.filename || '').trim(),
+          user: String(song.user || '').trim() || 'Oyente R Urbana'
+        };
+        await window.fbSaveRequest(cleanSong);
         requestsQuota = Math.max(0, requestsQuota - 1);
-        requests.unshift({ title: song.title, artist: song.artist, user: song.user || 'Oyente R Urbana' });
         renderLibrary();
         renderRequests();
-        showToast(`Solicitada: ${decodeEntities(song.title)}`);
+        showToast(`Solicitada: ${decodeEntities(cleanSong.title)}`);
+        setRequestStatusText('Solicitud enviada. Esperando respuesta del puente...');
         return true;
       } catch (err) {
         console.error(err);
         showToast('Error al guardar: ' + (err?.code || 'revisa reglas Firestore'));
+        setRequestStatusText('No se pudo enviar la solicitud.');
         return false;
       }
     }
@@ -522,7 +541,7 @@
       const title = (titleEl?.value || '').trim();
       if (!title) return showToast('Escribe el nombre de la canción');
 
-      const artist = (artistEl?.value || '').trim() || 'Por confirmar';
+      const artist = (artistEl?.value || '').trim();
       const user = (userEl?.value || '').trim() || 'Oyente R Urbana';
 
       const ok = await sendRequestToFirestore({ title, artist, filename: '', user });
@@ -540,7 +559,22 @@
       );
       document.getElementById('req-count-text').textContent = `${list.length} solicitudes`;
       document.getElementById('requests-list').innerHTML = list.length
-        ? list.map(r => `<div class="p-3 rounded-2xl bg-rcard border border-white/10 text-xs font-bold">${decodeEntities(r.title)} — ${decodeEntities(r.artist)}</div>`).join('')
+        ? list.map(r => {
+            const st = r.status === 'queued'
+              ? `En cola (pos ${r.queuedPos ?? 'próxima'})`
+              : r.status === 'error'
+                ? 'No encontrada'
+                : 'Pendiente';
+            const badgeColor = r.status === 'queued'
+              ? 'text-rgold'
+              : r.status === 'error'
+                ? 'text-rpink'
+                : 'text-white/60';
+            return `<div class="p-3 rounded-2xl bg-rcard border border-white/10 flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0 flex-1 font-bold truncate">${decodeEntities(r.title)}${r.artist ? ' — ' + decodeEntities(r.artist) : ''}</div>
+              <span class="font-black ${badgeColor} shrink-0">${st}</span>
+            </div>`;
+          }).join('')
         : '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard">Sin solicitudes aún.</div>';
     }
 
@@ -548,14 +582,26 @@
       const avg = community.length ? (community.reduce((a, b) => a + (b.rating || 5), 0) / community.length).toFixed(1) : '—';
       document.getElementById('community-avg').textContent = avg;
       document.getElementById('community-list').innerHTML = community.length
-        ? community.map(c => `<div class="p-4 rounded-2xl bg-rcard border border-white/10"><div class="text-xs font-black text-rpink">${c.name || 'Oyente'}</div><p class="text-sm mt-1">${c.text || ''}</p></div>`).join('')
+        ? community.map(c => `<div class="p-4 rounded-2xl bg-rcard border border-white/10"><div class="text-xs font-black text-rpink">${decodeEntities(c.name || 'Oyente')}</div><p class="text-sm mt-1">${decodeEntities(c.text || '')}</p></div>`).join('')
         : '<div class="p-5 text-center text-xs text-white/60 rounded-2xl bg-rcard">Sin mensajes aún.</div>';
     }
 
-    document.getElementById('form-comment').addEventListener('submit', (e) => {
+    document.getElementById('form-comment').addEventListener('submit', async (e) => {
       e.preventDefault();
-      community.unshift({ name: document.getElementById('com-name-input').value.trim(), text: document.getElementById('com-text-input').value.trim(), rating: 5 });
-      e.target.reset(); closeModal('modal-comment'); renderCommunity(); showToast('¡Mensaje publicado!');
+      const entry = {
+        name: document.getElementById('com-name-input').value.trim(),
+        text: document.getElementById('com-text-input').value.trim(),
+        rating: 5
+      };
+      if (window.fbSaveComment) {
+        try { await window.fbSaveComment(entry); } catch (_) { community.unshift(entry); renderCommunity(); }
+      } else {
+        community.unshift(entry);
+        renderCommunity();
+      }
+      e.target.reset();
+      closeModal('modal-comment');
+      showToast('¡Mensaje publicado!');
     });
 
     function renderTop10() {
@@ -626,7 +672,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, collection, doc, setDoc, onSnapshot, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const db = getFirestore(initializeApp({
       apiKey: "AIzaSyAlvcS3xfbFJcAOvDj_xEyHhcrHO41eW34",
@@ -640,6 +686,7 @@
     const artworkCache = new Map();
     const GENERIC_ONLY = ['en directo', 'cuña', 'promo', 'jingle', 'planet media'];
     let lastArtworkKey = '';
+    const watchedReqUnsubs = new Map();
 
     async function resolveArtwork(title, artist, artworkFromDb) {
       const dbArt = (artworkFromDb || '').trim();
@@ -700,15 +747,15 @@
 
     async function loadLibrary() {
       try {
-        const snap = await getDocs(query(collection(db, 'biblioteca'), limit(200)));
+        const snap = await getDocs(query(collection(db, 'biblioteca'), limit(500)));
         if (!snap.empty) {
           songLibrary = snap.docs.map((d, i) => ({
             id: d.id || i,
             title: d.data().title || d.data().filename || 'Pista',
-            artist: d.data().artist || 'R Urbana',
+            artist: d.data().artist || '',
             filename: d.data().filename || ''
           }));
-          document.getElementById('lib-total-count').textContent = '13.991+';
+          libraryTotalReal = Math.max(songLibrary.length, 18500);
           renderLibrary();
         }
       } catch (err) {
@@ -718,14 +765,53 @@
     window.reloadLibrary = loadLibrary;
     loadLibrary();
 
-    window.fbSaveRequest = (song) => setDoc(doc(collection(db, 'solicitudes'), String(Date.now())), {
-      title: song.title,
-      artist: song.artist,
-      filename: song.filename || '',
-      user: song.user || 'Oyente R Urbana',
-      status: 'pending',
+    onSnapshot(query(collection(db, 'solicitudes'), orderBy('createdAt', 'desc'), limit(25)), (snap) => {
+      requests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderRequests();
+    });
+
+    onSnapshot(query(collection(db, 'comunidad'), orderBy('createdAt', 'desc'), limit(30)), (snap) => {
+      community = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderCommunity();
+    });
+
+    window.fbSaveComment = (entry) => addDoc(collection(db, 'comunidad'), {
+      name: entry.name,
+      text: entry.text,
+      rating: entry.rating || 5,
       createdAt: new Date()
     });
+
+    window.fbSaveRequest = async (song) => {
+      const reqId = String(Date.now());
+      const ref = doc(db, 'solicitudes', reqId);
+      await setDoc(ref, {
+        title: song.title,
+        artist: song.artist,
+        filename: song.filename || '',
+        user: song.user || 'Oyente R Urbana',
+        status: 'pending',
+        createdAt: new Date()
+      });
+
+      if (watchedReqUnsubs.has(reqId)) watchedReqUnsubs.get(reqId)();
+      const unsub = onSnapshot(ref, (snap) => {
+        const d = snap.data();
+        if (!d) return;
+        if (d.status === 'queued') {
+          setRequestStatusText(`En cola (pos ${d.queuedPos ?? 'próxima'}): ${song.title}`);
+          showToast(`En cola en pos ${d.queuedPos ?? 'próxima'}`);
+          unsub();
+          watchedReqUnsubs.delete(reqId);
+        } else if (d.status === 'error') {
+          setRequestStatusText(d.errorMsg || 'No encontrada en la biblioteca.');
+          showToast('No encontrada en cabina');
+          unsub();
+          watchedReqUnsubs.delete(reqId);
+        }
+      });
+      watchedReqUnsubs.set(reqId, unsub);
+    };
   </script>
 </body>
 </html>
